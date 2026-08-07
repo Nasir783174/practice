@@ -202,7 +202,7 @@ function TaskRow({ task, project, onStatus }) {
           onClick={() => onStatus("skipped")}
           className="text-text-faint hover:text-warn transition-colors shrink-0"
           aria-label="Skip"
-          title="Skip / move to tomorrow"
+          title="Mark as skipped"
         >
           <SkipForward size={15} />
         </button>
