@@ -11,10 +11,19 @@ function uid() {
   return Math.random().toString(36).slice(2, 10);
 }
 
+function addHoursToTime(hhmm, hours) {
+  const [h, m] = hhmm.split(":").map(Number);
+  const total = h * 60 + m + Math.round(hours * 60);
+  const eh = Math.floor(total / 60) % 24;
+  const em = total % 60;
+  return `${String(eh).padStart(2, "0")}:${String(em).padStart(2, "0")}`;
+}
+
 export default function CapacityPage() {
   const { capacityBlocks, updateCapacityBlocks } = useAppData();
   const [name, setName] = useState("");
   const [hours, setHours] = useState(1);
+  const [startTime, setStartTime] = useState("");
   const [days, setDays] = useState([0, 1, 2, 3, 4, 5, 6]);
 
   const totalFixed = capacityBlocks.reduce((s, b) => s + Number(b.hours || 0), 0);
@@ -27,12 +36,15 @@ export default function CapacityPage() {
   const addBlock = (e) => {
     e.preventDefault();
     if (!name.trim() || !hours || days.length === 0) return;
-    updateCapacityBlocks([
-      ...capacityBlocks,
-      { id: uid(), name: name.trim(), hours: Number(hours), days },
-    ]);
+    const block = { id: uid(), name: name.trim(), hours: Number(hours), days };
+    if (startTime) {
+      block.startTime = startTime;
+      block.endTime = addHoursToTime(startTime, Number(hours));
+    }
+    updateCapacityBlocks([...capacityBlocks, block]);
     setName("");
     setHours(1);
+    setStartTime("");
     setDays([0, 1, 2, 3, 4, 5, 6]);
   };
 
@@ -81,6 +93,11 @@ export default function CapacityPage() {
           >
             <div className="flex-1">
               <p className="text-[13px] text-text">{b.name}</p>
+              {b.startTime && (
+                <p className="text-[11px] text-brass font-mono-num mt-0.5">
+                  {b.startTime}–{b.endTime}
+                </p>
+              )}
               <div className="flex items-center gap-1.5 mt-1">
                 {DAY_LABELS.map((lbl, i) => (
                   <span
@@ -116,7 +133,7 @@ export default function CapacityPage() {
         <h2 className="font-display text-[13px] font-semibold text-text mb-3">
           Add a fixed commitment
         </h2>
-        <div className="grid grid-cols-2 gap-3 mb-3">
+        <div className="grid grid-cols-3 gap-3 mb-3">
           <div>
             <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1">
               Name
@@ -142,7 +159,22 @@ export default function CapacityPage() {
               className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text font-mono-num outline-none focus:border-brass"
             />
           </div>
+          <div>
+            <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1">
+              Starts at (optional)
+            </label>
+            <input
+              type="time"
+              value={startTime}
+              onChange={(e) => setStartTime(e.target.value)}
+              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text font-mono-num outline-none focus:border-brass"
+            />
+          </div>
         </div>
+        <p className="text-[11px] text-text-faint mb-3 -mt-1.5">
+          Give it a start time so it shows up as a booked block when you&apos;re
+          scheduling tasks. Leave blank if the timing varies.
+        </p>
         <div className="mb-4">
           <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1.5">
             Applies on
