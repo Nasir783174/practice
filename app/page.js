@@ -6,11 +6,14 @@ import {
   dateToStr,
   calculateCapacity,
   formatHours,
+  autoScheduleTasks,
 } from "@/lib/scheduler";
 import CapacityGauge from "@/components/CapacityGauge";
 import NewTaskModal from "@/components/NewTaskModal";
 import QuickCapture from "@/components/QuickCapture";
 import TaskNotes from "@/components/TaskNotes";
+import SubtaskList from "@/components/SubtaskList";
+import DayLogEditor from "@/components/DayLogEditor";
 import {
   Plus,
   CheckCircle2,
@@ -18,14 +21,17 @@ import {
   SkipForward,
   Sparkles,
   Pencil,
+  Wand2,
+  Inbox,
 } from "lucide-react";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export default function TodayPage() {
-  const { projects, tasks, capacityBlocks, setTaskStatus } = useAppData();
+  const { projects, tasks, capacityBlocks, setTaskStatus, applyTaskPlacements } = useAppData();
   const [showNewTask, setShowNewTask] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
+  const [scheduling, setScheduling] = useState(false);
 
   const today = useMemo(() => new Date(), []);
   const todayStr = dateToStr(today);
@@ -42,6 +48,18 @@ export default function TodayPage() {
   );
 
   const projectOf = (id) => projects.find((p) => p.id === id);
+
+  const unscheduledTasks = useMemo(
+    () => tasks.filter((t) => !t.day && t.status !== "skipped"),
+    [tasks]
+  );
+
+  const handleAutoSchedule = () => {
+    setScheduling(true);
+    const placements = autoScheduleTasks(unscheduledTasks, tasks, capacityBlocks, today, 14);
+    applyTaskPlacements(placements);
+    setScheduling(false);
+  };
 
   const done = todayTasks.filter((t) => t.status === "done");
   const pending = todayTasks.filter((t) => t.status === "pending");
@@ -101,6 +119,37 @@ export default function TodayPage() {
             </p>
           )}
 
+          {unscheduledTasks.length > 0 && (
+            <div className="border border-hairline rounded-lg px-4 py-3.5 mb-8 bg-panel">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Inbox size={15} className="text-warn shrink-0" />
+                  <p className="text-[13px] text-text-dim truncate">
+                    {unscheduledTasks.length} task{unscheduledTasks.length === 1 ? "" : "s"} waiting for a day
+                  </p>
+                </div>
+                <button
+                  onClick={handleAutoSchedule}
+                  disabled={scheduling}
+                  className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-ink rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
+                >
+                  <Wand2 size={13} /> Auto-schedule
+                </button>
+              </div>
+              <ul className="mt-2 flex flex-col gap-1">
+                {unscheduledTasks.slice(0, 4).map((t) => (
+                  <li key={t.id} className="text-[12px] text-text-faint truncate">
+                    · {t.title}
+                    {projectOf(t.projectId) && <span> — {projectOf(t.projectId).name}</span>}
+                  </li>
+                ))}
+                {unscheduledTasks.length > 4 && (
+                  <li className="text-[12px] text-text-faint">and {unscheduledTasks.length - 4} more…</li>
+                )}
+              </ul>
+            </div>
+          )}
+
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-display text-[15px] font-semibold text-text">
               Today&apos;s Schedule
@@ -134,6 +183,13 @@ export default function TodayPage() {
                 />
               );
             })}
+          </div>
+
+          <div className="mt-8 border border-hairline rounded-lg px-5 py-4 bg-panel">
+            <h2 className="font-display text-[14px] font-semibold text-text mb-3">
+              How did today go?
+            </h2>
+            <DayLogEditor key={todayStr} dateStr={todayStr} />
           </div>
         </>
       )}
@@ -209,6 +265,7 @@ function TaskRow({ task, project, onStatus, onEdit }) {
           )}
         </div>
       </div>
+      <SubtaskList task={task} />
       <TaskNotes task={task} />
       <button
         onClick={onEdit}

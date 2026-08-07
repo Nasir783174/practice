@@ -6,6 +6,8 @@ import Link from "next/link";
 import {
   Compass,
   CalendarDays,
+  CalendarRange,
+  Calendar,
   Gauge,
   Plus,
   Circle,
@@ -74,6 +76,18 @@ export default function Shell({ children }) {
             active={pathname === "/planning"}
             icon={<CalendarDays size={15} />}
             label="Weekly Planning"
+          />
+          <SidebarLink
+            href="/monthly"
+            active={pathname === "/monthly"}
+            icon={<CalendarRange size={15} />}
+            label="Monthly Planning"
+          />
+          <SidebarLink
+            href="/calendar"
+            active={pathname === "/calendar"}
+            icon={<Calendar size={15} />}
+            label="Calendar"
           />
           <SidebarLink
             href="/capacity"

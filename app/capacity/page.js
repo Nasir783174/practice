@@ -3,13 +3,10 @@
 import { useState } from "react";
 import { useAppData } from "@/lib/AppDataContext";
 import { formatHours } from "@/lib/scheduler";
+import { uid } from "@/lib/dataService";
 import { Plus, Trash2 } from "lucide-react";
 
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-function uid() {
-  return Math.random().toString(36).slice(2, 10);
-}
 
 function addHoursToTime(hhmm, hours) {
   const [h, m] = hhmm.split(":").map(Number);

@@ -8,14 +8,16 @@ import { useAppData } from "@/lib/AppDataContext";
 import { dateToStr, toMinutes, toHHMM, formatHours, suggestSlot } from "@/lib/scheduler";
 
 // Pass a `task` to edit it in place; omit it to create a new one.
-export default function NewTaskModal({ task, projectId, projects, onClose, onCreated }) {
+// `initialDay` seeds the day field for a new task (e.g. clicking a day in
+// the Calendar view) — ignored when editing since the task's own day wins.
+export default function NewTaskModal({ task, projectId, projects, initialDay, onClose, onCreated }) {
   const { tasks, capacityBlocks, addTask, editTask } = useAppData();
   const isEditing = !!task;
   const [title, setTitle] = useState(task?.title || "");
   const [selectedProject, setSelectedProject] = useState(
     task?.projectId || projectId || (projects?.[0]?.id ?? "")
   );
-  const [day, setDay] = useState(task?.day || dateToStr(new Date()));
+  const [day, setDay] = useState(task?.day || initialDay || dateToStr(new Date()));
   const [range, setRange] = useState({
     startTime: task?.startTime || "09:00",
     endTime: task?.endTime || "10:00",

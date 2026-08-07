@@ -7,6 +7,8 @@ import { formatHours } from "@/lib/scheduler";
 import NewTaskModal from "@/components/NewTaskModal";
 import QuickCapture from "@/components/QuickCapture";
 import TaskNotes from "@/components/TaskNotes";
+import SubtaskList from "@/components/SubtaskList";
+import { uid } from "@/lib/dataService";
 import {
   Plus,
   CheckCircle2,
@@ -17,10 +19,6 @@ import {
   Pencil,
   X,
 } from "lucide-react";
-
-function uid() {
-  return Math.random().toString(36).slice(2, 10);
-}
 
 export default function ProjectPage() {
   const { id } = useParams();
@@ -266,6 +264,7 @@ export default function ProjectPage() {
               </div>
             </div>
             <TaskNotes task={t} />
+            <SubtaskList task={t} />
             <button
               onClick={() => setEditingTask(t)}
               className="text-text-faint hover:text-brass transition-colors shrink-0"

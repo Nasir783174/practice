@@ -3,12 +3,22 @@
 import { useMemo, useState } from "react";
 import { useAppData } from "@/lib/AppDataContext";
 import { weekDates, dateToStr, formatHours } from "@/lib/scheduler";
-import { CheckCircle2, Circle, SkipForward, ChevronLeft, ChevronRight, TrendingDown } from "lucide-react";
+import DayLogEditor from "@/components/DayLogEditor";
+import {
+  CheckCircle2,
+  Circle,
+  SkipForward,
+  ChevronLeft,
+  ChevronRight,
+  TrendingDown,
+  ChevronDown,
+} from "lucide-react";
 
 const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAY_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 export default function PlanningPage() {
-  const { projects, tasks, setTaskStatus } = useAppData();
+  const { projects, tasks, dayLogs, setTaskStatus } = useAppData();
   const [weekOffset, setWeekOffset] = useState(0);
 
   const anchor = useMemo(() => {
@@ -59,6 +69,11 @@ export default function PlanningPage() {
     return { project: p, tasks: pTasks };
   });
 
+  const weekScores = dayStrs.map((ds) => dayLogs[ds]?.score).filter(Boolean);
+  const avgMood = weekScores.length
+    ? (weekScores.reduce((a, b) => a + b, 0) / weekScores.length).toFixed(1)
+    : null;
+
   return (
     <div className="max-w-3xl mx-auto px-8 py-10">
       <header className="mb-8 flex items-center justify-between">
@@ -90,7 +105,7 @@ export default function PlanningPage() {
         </div>
       </header>
 
-      <section className="grid grid-cols-3 gap-3 mb-6">
+      <section className="grid grid-cols-4 gap-3 mb-6">
         <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Planned</p>
           <p className="font-mono-num text-[22px] font-semibold text-text">
@@ -106,6 +121,12 @@ export default function PlanningPage() {
         <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Completion</p>
           <p className="font-mono-num text-[22px] font-semibold text-brass">{completionPct}%</p>
+        </div>
+        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Avg Mood</p>
+          <p className="font-mono-num text-[22px] font-semibold text-text">
+            {avgMood ? `${avgMood}/5` : "—"}
+          </p>
         </div>
       </section>
 
@@ -172,6 +193,58 @@ export default function PlanningPage() {
           <p className="text-[13px] text-text-faint">Add a project to start planning your week.</p>
         )}
       </div>
+
+      <h2 className="font-display text-[15px] font-semibold text-text mb-3 mt-10">
+        Weekly Review
+      </h2>
+      <div className="flex flex-col gap-1.5">
+        {days.map((d, i) => (
+          <WeeklyReviewRow
+            key={dayStrs[i]}
+            dateStr={dayStrs[i]}
+            dayLabel={DAY_SHORT[i]}
+            dayFull={DAY_FULL[i]}
+            date={d}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WeeklyReviewRow({ dateStr, dayLabel, dayFull, date }) {
+  const { dayLogs } = useAppData();
+  const [open, setOpen] = useState(false);
+  const log = dayLogs[dateStr];
+
+  return (
+    <div className="border border-hairline rounded-md bg-panel">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+      >
+        <span className="text-[11px] text-text-faint font-mono-num w-9 shrink-0">{dayLabel}</span>
+        <span className="text-[11px] text-text-faint font-mono-num w-8 shrink-0">
+          {date.getDate()}
+        </span>
+        <span className="flex-1 text-[12px] text-text-dim truncate">
+          {log?.note ? log.note : <span className="text-text-faint">No reflection yet</span>}
+        </span>
+        <span className="text-[11px] font-mono-num text-brass shrink-0">
+          {log?.score ? `${log.score}/5` : "—"}
+        </span>
+        <ChevronDown
+          size={13}
+          className={`text-text-faint transition-transform shrink-0 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div className="px-3.5 pb-3">
+          <p className="text-[11px] text-text-faint mb-2">{dayFull}</p>
+          <DayLogEditor key={dateStr} dateStr={dateStr} />
+        </div>
+      )}
     </div>
   );
 }
