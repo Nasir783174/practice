@@ -31,7 +31,7 @@ export default function DayLogEditor({ dateStr, compact = false }) {
             onClick={() => setScoreAndSave(s)}
             className={`w-6 h-6 rounded-full text-[10px] font-mono-num border transition-colors ${
               score >= s
-                ? "bg-brass text-ink border-brass"
+                ? "bg-brass text-white border-brass"
                 : "bg-panel-raised text-text-faint border-hairline hover:border-brass/50"
             }`}
           >

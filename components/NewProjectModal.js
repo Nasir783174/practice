@@ -5,7 +5,7 @@ import Modal from "./Modal";
 import { useAppData } from "@/lib/AppDataContext";
 import { Plus, X } from "lucide-react";
 
-const PALETTE = ["#c9a050", "#6fa88a", "#7a8fd1", "#c97066", "#a888c9", "#5fb0c2"];
+const PALETTE = ["#3358f4", "#f2874a", "#1f9d6b", "#a874e8", "#3fb6c9", "#e6524d"];
 
 export default function NewProjectModal({ onClose, onCreated }) {
   const { addProject } = useAppData();
@@ -108,7 +108,7 @@ export default function NewProjectModal({ onClose, onCreated }) {
 
         <button
           type="submit"
-          className="mt-2 bg-brass text-ink font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all"
+          className="mt-2 bg-brass text-white font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all"
         >
           Create Project
         </button>

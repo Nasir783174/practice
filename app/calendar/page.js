@@ -143,7 +143,7 @@ export default function CalendarPage() {
               </h2>
               <button
                 onClick={() => setShowNewTask(true)}
-                className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-ink rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+                className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
               >
                 <Plus size={13} /> Add Task
               </button>

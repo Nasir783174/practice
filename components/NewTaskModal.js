@@ -197,7 +197,7 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
         <button
           type="submit"
           disabled={!title.trim() || !!conflict}
-          className="mt-1 bg-brass text-ink font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="mt-1 bg-brass text-white font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {isEditing ? "Save Changes" : "Add Task"}
         </button>

@@ -127,14 +127,14 @@ export default function ProjectPage() {
 
       {/* Progress */}
       <section className="grid grid-cols-2 gap-3 mb-8">
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Goals</p>
           <p className="font-mono-num text-[22px] font-semibold text-text">
             {goalsDone}/{project.goals.length}
           </p>
           <p className="text-[11px] text-text-faint mt-0.5">completed</p>
         </div>
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Time Invested</p>
           <p className="font-mono-num text-[22px] font-semibold text-brass">
             {formatHours(doneEstimated)}
@@ -158,7 +158,7 @@ export default function ProjectPage() {
                 type="checkbox"
                 checked={g.done}
                 onChange={() => toggleGoal(g.id)}
-                className="accent-[#c9a050]"
+                className="accent-[#3358f4]"
               />
               <span className={`text-[13px] ${g.done ? "line-through text-text-faint" : "text-text"}`}>
                 {g.text}
@@ -226,7 +226,7 @@ export default function ProjectPage() {
           <QuickCapture defaultProjectId={id} />
           <button
             onClick={() => setShowNewTask(true)}
-            className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-ink rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+            className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
           >
             <Plus size={13} /> Add Task
           </button>

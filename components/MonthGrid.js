@@ -47,7 +47,7 @@ export default function MonthGrid({ anchor, selectedDay, onSelectDay, renderBadg
             >
               <span
                 className={`text-[11px] font-mono-num w-5 h-5 flex items-center justify-center rounded-full ${
-                  isToday ? "bg-brass text-ink" : inMonth ? "text-text-dim" : "text-text-faint"
+                  isToday ? "bg-brass text-white" : inMonth ? "text-text-dim" : "text-text-faint"
                 }`}
               >
                 {d.getDate()}

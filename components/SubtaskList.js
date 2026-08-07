@@ -46,7 +46,7 @@ export default function SubtaskList({ task }) {
                 type="checkbox"
                 checked={s.done}
                 onChange={() => toggleSubtask(task.id, s.id)}
-                className="accent-[#c9a050]"
+                className="accent-[#3358f4]"
               />
               <span
                 className={`flex-1 text-[12px] ${s.done ? "line-through text-text-faint" : "text-text-dim"}`}

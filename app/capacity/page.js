@@ -62,7 +62,7 @@ export default function CapacityPage() {
       </header>
 
       <section className="grid grid-cols-2 gap-3 mb-8">
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">
             Fixed Commitments
           </p>
@@ -71,7 +71,7 @@ export default function CapacityPage() {
           </p>
           <p className="text-[11px] text-text-faint mt-0.5">per applicable day</p>
         </div>
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">
             Available
           </p>
@@ -184,7 +184,7 @@ export default function CapacityPage() {
                 onClick={() => toggleDay(i)}
                 className={`w-7 h-7 rounded-full text-[10px] font-mono-num transition-colors ${
                   days.includes(i)
-                    ? "bg-brass text-ink"
+                    ? "bg-brass text-white"
                     : "bg-panel-raised text-text-faint border border-hairline"
                 }`}
               >
@@ -195,7 +195,7 @@ export default function CapacityPage() {
         </div>
         <button
           type="submit"
-          className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-ink rounded-md px-3 py-2 hover:brightness-110 transition-all"
+          className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-2 hover:brightness-110 transition-all"
         >
           <Plus size={13} /> Add commitment
         </button>

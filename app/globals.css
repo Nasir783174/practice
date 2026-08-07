@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #10131a;
-  --panel: #171b25;
-  --panel-raised: #1d222e;
-  --hairline: #282e3c;
-  --hairline-soft: #1f2430;
-  --text: #e9e7e1;
-  --text-dim: #9198ab;
-  --text-faint: #5b6275;
-  --brass: #c9a050;
-  --brass-dim: #8a7040;
-  --signal-go: #6fa88a;
-  --signal-go-dim: #35473e;
-  --signal-stop: #c97066;
-  --signal-stop-dim: #4a302c;
-  --signal-warn: #d9a441;
+  --ink: #f4f6fb;
+  --panel: #ffffff;
+  --panel-raised: #eef1fa;
+  --hairline: #e2e7f2;
+  --hairline-soft: #ebeef7;
+  --text: #14172b;
+  --text-dim: #5b6178;
+  --text-faint: #9aa0b8;
+  --brass: #3358f4;
+  --brass-dim: #dde5ff;
+  --signal-go: #1f9d6b;
+  --signal-go-dim: #d9f3e6;
+  --signal-stop: #e6524d;
+  --signal-stop-dim: #fbe1e0;
+  --signal-warn: #f2874a;
+  --signal-warn-dim: #fde6d6;
 }
 
 @theme inline {
@@ -34,6 +35,7 @@
   --color-stop: var(--signal-stop);
   --color-stop-dim: var(--signal-stop-dim);
   --color-warn: var(--signal-warn);
+  --color-warn-dim: var(--signal-warn-dim);
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-inter);
   --font-mono: var(--font-jetbrains);
@@ -66,6 +68,13 @@ body {
 ::selection {
   background: var(--brass-dim);
   color: var(--text);
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(51, 88, 244, 0.06), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(242, 135, 74, 0.05), transparent 40%);
+  background-attachment: fixed;
 }
 
 * {

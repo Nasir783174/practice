@@ -106,23 +106,23 @@ export default function PlanningPage() {
       </header>
 
       <section className="grid grid-cols-4 gap-3 mb-6">
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Planned</p>
           <p className="font-mono-num text-[22px] font-semibold text-text">
             {formatHours(plannedMinutes)}
           </p>
         </div>
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Completed</p>
           <p className="font-mono-num text-[22px] font-semibold text-go">
             {formatHours(completedMinutes)}
           </p>
         </div>
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Completion</p>
           <p className="font-mono-num text-[22px] font-semibold text-brass">{completionPct}%</p>
         </div>
-        <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+        <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
           <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Avg Mood</p>
           <p className="font-mono-num text-[22px] font-semibold text-text">
             {avgMood ? `${avgMood}/5` : "—"}

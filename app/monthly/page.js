@@ -167,7 +167,7 @@ export default function MonthlyPlanningPage() {
 function StatCard({ label, value, accent }) {
   const color = accent === "go" ? "text-go" : accent === "brass" ? "text-brass" : "text-text";
   return (
-    <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+    <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
       <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">{label}</p>
       <p className={`font-mono-num text-[22px] font-semibold ${color}`}>{value}</p>
     </div>

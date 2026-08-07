@@ -109,7 +109,7 @@ export default function TodayPage() {
             />
           </section>
 
-          <div className="bg-panel border border-hairline rounded-lg px-5 py-4 mb-8">
+          <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-5 py-4 mb-8">
             <CapacityGauge capacity={capacity} />
           </div>
 
@@ -131,7 +131,7 @@ export default function TodayPage() {
                 <button
                   onClick={handleAutoSchedule}
                   disabled={scheduling}
-                  className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-ink rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
+                  className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
                 >
                   <Wand2 size={13} /> Auto-schedule
                 </button>
@@ -158,7 +158,7 @@ export default function TodayPage() {
               <QuickCapture />
               <button
                 onClick={() => setShowNewTask(true)}
-                className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-ink rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+                className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
               >
                 <Plus size={13} /> Add Task
               </button>
@@ -216,7 +216,7 @@ function StatCard({ label, value, sub, accent }) {
   const color =
     accent === "stop" ? "text-stop" : accent === "warn" ? "text-warn" : accent === "go" ? "text-go" : "text-text";
   return (
-    <div className="bg-panel border border-hairline rounded-lg px-4 py-3.5">
+    <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
       <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">{label}</p>
       <p className={`font-mono-num text-[22px] font-semibold ${color}`}>{value}</p>
       <p className="text-[11px] text-text-faint mt-0.5">{sub}</p>
