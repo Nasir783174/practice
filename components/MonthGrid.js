@@ -16,7 +16,7 @@ export default function MonthGrid({ anchor, selectedDay, onSelectDay, renderBadg
     <div className="border border-hairline rounded-lg overflow-hidden">
       <div className="grid grid-cols-7 bg-panel-raised border-b border-hairline-soft">
         {DOW_LABELS.map((l) => (
-          <div key={l} className="text-[10px] uppercase tracking-wider text-text-faint text-center py-2">
+          <div key={l} className="text-caption uppercase tracking-wider text-text-faint text-center py-2">
             {l}
           </div>
         ))}
@@ -46,7 +46,7 @@ export default function MonthGrid({ anchor, selectedDay, onSelectDay, renderBadg
               }`}
             >
               <span
-                className={`text-[11px] font-mono-num w-5 h-5 flex items-center justify-center rounded-full ${
+                className={`text-caption font-mono-num w-5 h-5 flex items-center justify-center rounded-full ${
                   isToday ? "bg-brass text-white" : inMonth ? "text-text-dim" : "text-text-faint"
                 }`}
               >

@@ -29,7 +29,7 @@ export default function DayTimeline({ busyBlocks, selection, conflict }) {
 
   return (
     <div>
-      <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+      <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
         Day at a glance
       </label>
       <div className="border border-hairline rounded-md overflow-hidden">
@@ -41,7 +41,7 @@ export default function DayTimeline({ busyBlocks, selection, conflict }) {
                 <div
                   key={h}
                   style={{ height: HOUR_HEIGHT }}
-                  className="text-[9px] text-text-faint font-mono-num text-right pr-1 pt-0.5"
+                  className="text-caption text-text-faint font-mono-num text-right pr-1 pt-0.5"
                 >
                   {formatHour12(h)}
                 </div>
@@ -71,7 +71,7 @@ export default function DayTimeline({ busyBlocks, selection, conflict }) {
                     height: Math.max(12, ((b.end - b.start) / 60) * HOUR_HEIGHT),
                   }}
                 >
-                  <span className="text-[9px] text-text-dim truncate block leading-tight">
+                  <span className="text-caption text-text-dim truncate block leading-tight">
                     {b.label}
                   </span>
                 </div>
@@ -103,7 +103,7 @@ export default function DayTimeline({ busyBlocks, selection, conflict }) {
 
 function Legend({ swatch, label }) {
   return (
-    <span className="flex items-center gap-1 text-[10px] text-text-faint">
+    <span className="flex items-center gap-1 text-caption text-text-faint">
       <span className={`w-2.5 h-2.5 rounded-sm border inline-block ${swatch}`} />
       {label}
     </span>

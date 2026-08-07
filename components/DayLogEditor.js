@@ -29,7 +29,7 @@ export default function DayLogEditor({ dateStr, compact = false }) {
             key={s}
             type="button"
             onClick={() => setScoreAndSave(s)}
-            className={`w-6 h-6 rounded-full text-[10px] font-mono-num border transition-colors ${
+            className={`w-6 h-6 rounded-full text-badge font-mono-num border transition-colors ${
               score >= s
                 ? "bg-brass text-white border-brass"
                 : "bg-panel-raised text-text-faint border-hairline hover:border-brass/50"
@@ -38,7 +38,7 @@ export default function DayLogEditor({ dateStr, compact = false }) {
             {s}
           </button>
         ))}
-        {score && <span className="text-[11px] text-text-faint ml-1">{score}/5</span>}
+        {score && <span className="text-caption text-text-faint ml-1">{score}/5</span>}
       </div>
       {!compact && (
         <textarea
@@ -47,7 +47,7 @@ export default function DayLogEditor({ dateStr, compact = false }) {
           onBlur={saveNote}
           placeholder="How did the day go? (optional)"
           rows={2}
-          className="w-full bg-panel-raised border border-hairline rounded-md px-2.5 py-1.5 text-[12px] text-text placeholder:text-text-faint outline-none focus:border-brass resize-none"
+          className="w-full bg-panel-raised border border-hairline rounded-md px-2.5 py-1.5 text-input text-text placeholder:text-text-faint outline-none focus:border-brass resize-none"
         />
       )}
     </div>

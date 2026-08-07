@@ -111,13 +111,13 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
         <div className="grid sm:grid-cols-2 gap-4">
           {!projectId && (
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+              <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
                 Project
               </label>
               <select
                 value={selectedProject}
                 onChange={(e) => setSelectedProject(e.target.value)}
-                className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text outline-none focus:border-brass"
+                className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text outline-none focus:border-brass"
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -129,20 +129,20 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
           )}
 
           <div>
-            <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+            <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
               Day
             </label>
             <input
               type="date"
               value={day}
               onChange={(e) => setDay(e.target.value)}
-              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text font-mono-num outline-none focus:border-brass"
+              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text font-mono-num outline-none focus:border-brass"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+          <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Task
           </label>
           <input
@@ -150,7 +150,7 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Create CGPA Images"
-            className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-brass outline-none transition-colors"
+            className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text placeholder:text-text-faint focus:border-brass outline-none transition-colors"
           />
         </div>
 
@@ -166,7 +166,7 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
                 }}
                 error={touched && conflict}
               />
-              <span className="text-text-faint text-[13px] pb-2">to</span>
+              <span className="text-text-faint text-input pb-2">to</span>
               <TimePicker
                 label="End"
                 value={range.endTime}
@@ -179,13 +179,13 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
             </div>
 
             {conflict ? (
-              <p className="text-[11px] text-stop">
+              <p className="text-caption text-stop">
                 {conflict.kind === "order"
                   ? "End time must be after start time."
                   : `That overlaps "${conflict.label}" (${toHHMM(conflict.start)}–${toHHMM(conflict.end)}). Pick a different time.`}
               </p>
             ) : (
-              <p className="text-[11px] text-go">
+              <p className="text-caption text-go">
                 {formatHours(estimatedMinutes)} scheduled, no conflicts.
               </p>
             )}
@@ -197,7 +197,7 @@ export default function NewTaskModal({ task, projectId, projects, initialDay, on
         <button
           type="submit"
           disabled={!title.trim() || !!conflict}
-          className="mt-1 bg-brass text-white font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="mt-1 bg-brass text-white text-btn rounded-md py-2.5 hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {isEditing ? "Save Changes" : "Add Task"}
         </button>

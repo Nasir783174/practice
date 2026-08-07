@@ -37,7 +37,7 @@ export default function NewProjectModal({ onClose, onCreated }) {
     <Modal title="New Project" onClose={onClose}>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div>
-          <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+          <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Name
           </label>
           <input
@@ -45,12 +45,12 @@ export default function NewProjectModal({ onClose, onCreated }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. CGPA Calculator"
-            className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-brass outline-none transition-colors"
+            className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text placeholder:text-text-faint focus:border-brass outline-none transition-colors"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+          <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Color
           </label>
           <div className="flex gap-2">
@@ -73,7 +73,7 @@ export default function NewProjectModal({ onClose, onCreated }) {
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+          <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Goals
           </label>
           <div className="flex flex-col gap-2">
@@ -83,7 +83,7 @@ export default function NewProjectModal({ onClose, onCreated }) {
                   value={g}
                   onChange={(e) => updateGoal(i, e.target.value)}
                   placeholder="e.g. Publish 20 blogs"
-                  className="flex-1 bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-brass outline-none transition-colors"
+                  className="flex-1 bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text placeholder:text-text-faint focus:border-brass outline-none transition-colors"
                 />
                 {goals.length > 1 && (
                   <button
@@ -100,7 +100,7 @@ export default function NewProjectModal({ onClose, onCreated }) {
           <button
             type="button"
             onClick={addGoalField}
-            className="flex items-center gap-1 text-[12px] text-brass hover:text-text mt-2 transition-colors"
+            className="flex items-center gap-1 text-small text-brass hover:text-text mt-2 transition-colors"
           >
             <Plus size={13} /> Add goal
           </button>
@@ -108,7 +108,7 @@ export default function NewProjectModal({ onClose, onCreated }) {
 
         <button
           type="submit"
-          className="mt-2 bg-brass text-white font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all"
+          className="mt-2 bg-brass text-white text-btn rounded-md py-2.5 hover:brightness-110 transition-all"
         >
           Create Project
         </button>

@@ -40,7 +40,7 @@ export default function Shell({ children }) {
 
   if (!ready) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-ink text-text-faint text-sm font-mono-num">
+      <div className="min-h-screen flex items-center justify-center bg-ink text-text-faint text-small font-mono-num">
         loading…
       </div>
     );
@@ -55,11 +55,11 @@ export default function Shell({ children }) {
             <div className="w-7 h-7 rounded-sm bg-brass/15 border border-brass/40 flex items-center justify-center">
               <Gauge size={15} className="text-brass" strokeWidth={2} />
             </div>
-            <span className="font-display font-semibold text-[15px] tracking-tight text-text">
+            <span className="h6 tracking-tight text-text">
               Command
             </span>
           </div>
-          <p className="text-[11px] text-text-faint mt-1.5 leading-snug">
+          <p className="text-caption text-text-faint mt-1.5 leading-snug">
             Real capacity, not wishful thinking.
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function Shell({ children }) {
         </nav>
 
         <div className="px-5 pt-6 pb-2 flex items-center justify-between">
-          <span className="text-[11px] uppercase tracking-wider text-text-faint font-medium">
+          <span className="text-caption uppercase tracking-wider text-text-faint">
             Projects
           </span>
           <button
@@ -112,7 +112,7 @@ export default function Shell({ children }) {
 
         <div className="flex-1 overflow-y-auto px-3 pb-4">
           {projects.length === 0 && (
-            <p className="text-[12px] text-text-faint px-2 py-3 leading-relaxed">
+            <p className="text-small text-text-faint px-2 py-3 leading-relaxed">
               No projects yet. Add your first one to start tracking goals and time.
             </p>
           )}
@@ -124,7 +124,7 @@ export default function Shell({ children }) {
                 <Link
                   key={p.id}
                   href={`/projects/${p.id}`}
-                  className={`group flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[13px] transition-colors ${
+                  className={`group flex items-center gap-2.5 px-2.5 py-2 rounded-md text-nav transition-colors ${
                     active
                       ? "bg-panel-raised text-text"
                       : "text-text-dim hover:bg-panel-raised/60 hover:text-text"
@@ -138,7 +138,7 @@ export default function Shell({ children }) {
                   />
                   <span className="truncate flex-1">{p.name}</span>
                   {pendingComments > 0 && (
-                    <span className="flex items-center gap-0.5 text-[10px] text-brass font-mono-num shrink-0">
+                    <span className="flex items-center gap-0.5 text-badge text-brass font-mono-num shrink-0">
                       <MessageSquareText size={11} />
                       {pendingComments}
                     </span>
@@ -174,7 +174,7 @@ function SidebarLink({ href, active, icon, label }) {
   return (
     <Link
       href={href}
-      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[13px] font-medium transition-colors ${
+      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-md text-nav transition-colors ${
         active
           ? "bg-panel-raised text-text"
           : "text-text-dim hover:bg-panel-raised/60 hover:text-text"

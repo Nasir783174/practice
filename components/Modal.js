@@ -20,7 +20,7 @@ export default function Modal({ title, onClose, children, width = "max-w-md" }) 
         className={`relative w-full ${width} bg-panel border border-hairline rounded-lg shadow-xl shadow-black/10`}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-hairline-soft">
-          <h2 className="font-display font-semibold text-[15px] text-text">
+          <h2 className="h5 text-text">
             {title}
           </h2>
           <button

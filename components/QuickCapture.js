@@ -23,7 +23,7 @@ export default function QuickCapture({ defaultProjectId }) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 text-[12px] text-text-faint hover:text-brass border border-hairline hover:border-brass/40 rounded-md px-3 py-1.5 transition-colors"
+        className="flex items-center gap-2 text-small text-text-faint hover:text-brass border border-hairline hover:border-brass/40 rounded-md px-3 py-1.5 transition-colors"
       >
         <NotebookPen size={13} />
         Jot a note for another project
@@ -40,7 +40,7 @@ export default function QuickCapture({ defaultProjectId }) {
         <select
           value={projectId}
           onChange={(e) => setProjectId(e.target.value)}
-          className="bg-transparent text-[12px] text-text-dim outline-none shrink-0"
+          className="bg-transparent text-input text-text-dim outline-none shrink-0"
         >
           <option value="">Project…</option>
           {projects.map((p) => (
@@ -56,7 +56,7 @@ export default function QuickCapture({ defaultProjectId }) {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
         placeholder="Type the idea, hit enter…"
-        className="flex-1 bg-transparent text-[12px] text-text placeholder:text-text-faint outline-none min-w-0"
+        className="flex-1 bg-transparent text-input text-text placeholder:text-text-faint outline-none min-w-0"
       />
       <button type="submit" className="text-brass hover:text-text transition-colors shrink-0">
         <Send size={13} />

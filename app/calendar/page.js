@@ -63,7 +63,7 @@ export default function CalendarPage() {
   return (
     <div className="max-w-4xl mx-auto px-8 py-10">
       <header className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-[26px] font-semibold text-text">
+        <h1 className="h3 text-text">
           Calendar
         </h1>
         <div className="flex items-center gap-1">
@@ -74,7 +74,7 @@ export default function CalendarPage() {
           >
             <ChevronLeft size={15} />
           </button>
-          <span className="text-[13px] text-text font-medium w-36 text-center">
+          <span className="text-small font-medium text-text w-36 text-center">
             {monthLabel(anchor)}
           </span>
           <button
@@ -89,7 +89,7 @@ export default function CalendarPage() {
               setMonthOffset(0);
               setSelectedDay(dateToStr(new Date()));
             }}
-            className="text-[11px] text-text-faint hover:text-text px-2 transition-colors"
+            className="text-caption text-text-faint hover:text-text px-2 transition-colors"
           >
             Today
           </button>
@@ -97,7 +97,7 @@ export default function CalendarPage() {
       </header>
 
       {projects.length === 0 ? (
-        <p className="text-[13px] text-text-faint py-14 text-center border border-dashed border-hairline rounded-lg">
+        <p className="text-small text-text-faint py-14 text-center border border-dashed border-hairline rounded-lg">
           Add your first project from the sidebar before scheduling on the
           calendar.
         </p>
@@ -127,7 +127,7 @@ export default function CalendarPage() {
                     />
                   ))}
                   {dayTasks.length > 4 && (
-                    <span className="text-[8px] text-text-faint ml-0.5">
+                    <span className="text-badge text-text-faint ml-0.5">
                       +{dayTasks.length - 4}
                     </span>
                   )}
@@ -138,12 +138,12 @@ export default function CalendarPage() {
 
           <div className="mt-6">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="font-display text-[15px] font-semibold text-text">
+              <h2 className="h5 text-text">
                 {selectedLabel}
               </h2>
               <button
                 onClick={() => setShowNewTask(true)}
-                className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+                className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
               >
                 <Plus size={13} /> Add Task
               </button>
@@ -151,7 +151,7 @@ export default function CalendarPage() {
 
             <div className="flex flex-col gap-2">
               {selectedTasks.length === 0 && (
-                <p className="text-[13px] text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
+                <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
                   Nothing scheduled this day.
                 </p>
               )}
@@ -183,13 +183,13 @@ export default function CalendarPage() {
                     </button>
                     <div className="flex-1 min-w-0">
                       <p
-                        className={`text-[13px] text-text ${isDone ? "line-through text-text-faint" : ""}`}
+                        className={`text-table text-text ${isDone ? "line-through text-text-faint" : ""}`}
                       >
                         {t.title}
                       </p>
                       <div className="flex items-center gap-2 mt-0.5">
                         {project && (
-                          <span className="flex items-center gap-1 text-[11px] text-text-faint">
+                          <span className="flex items-center gap-1 text-caption text-text-faint">
                             <span
                               className="w-1.5 h-1.5 rounded-full inline-block"
                               style={{ background: project.color }}
@@ -198,7 +198,7 @@ export default function CalendarPage() {
                           </span>
                         )}
                         {t.startTime && (
-                          <span className="text-[11px] text-text-faint font-mono-num">
+                          <span className="text-caption text-text-faint font-mono-num">
                             {t.startTime}–{t.endTime}
                           </span>
                         )}

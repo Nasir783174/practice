@@ -78,10 +78,10 @@ export default function TodayPage() {
   return (
     <div className="max-w-3xl mx-auto px-8 py-10">
       <header className="mb-8">
-        <p className="text-[12px] text-text-faint font-mono-num mb-1">
+        <p className="text-caption text-text-faint font-mono-num mb-1">
           {DAY_NAMES[today.getDay()]}, {today.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}
         </p>
-        <h1 className="font-display text-[26px] font-semibold text-text">
+        <h1 className="h3 text-text">
           {greeting()}
         </h1>
       </header>
@@ -114,7 +114,7 @@ export default function TodayPage() {
           </div>
 
           {pending.length > 0 && capacity.freeMinutes > 0 && (
-            <p className="text-[13px] text-go mb-6 flex items-center gap-1.5">
+            <p className="text-small text-go mb-6 flex items-center gap-1.5">
               <Sparkles size={13} /> You&apos;re on schedule with {formatHours(capacity.freeMinutes)} to spare.
             </p>
           )}
@@ -124,41 +124,41 @@ export default function TodayPage() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
                   <Inbox size={15} className="text-warn shrink-0" />
-                  <p className="text-[13px] text-text-dim truncate">
+                  <p className="text-small text-text-dim truncate">
                     {unscheduledTasks.length} task{unscheduledTasks.length === 1 ? "" : "s"} waiting for a day
                   </p>
                 </div>
                 <button
                   onClick={handleAutoSchedule}
                   disabled={scheduling}
-                  className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
+                  className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
                 >
                   <Wand2 size={13} /> Auto-schedule
                 </button>
               </div>
               <ul className="mt-2 flex flex-col gap-1">
                 {unscheduledTasks.slice(0, 4).map((t) => (
-                  <li key={t.id} className="text-[12px] text-text-faint truncate">
+                  <li key={t.id} className="text-small text-text-faint truncate">
                     · {t.title}
                     {projectOf(t.projectId) && <span> — {projectOf(t.projectId).name}</span>}
                   </li>
                 ))}
                 {unscheduledTasks.length > 4 && (
-                  <li className="text-[12px] text-text-faint">and {unscheduledTasks.length - 4} more…</li>
+                  <li className="text-small text-text-faint">and {unscheduledTasks.length - 4} more…</li>
                 )}
               </ul>
             </div>
           )}
 
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-[15px] font-semibold text-text">
+            <h2 className="h5 text-text">
               Today&apos;s Schedule
             </h2>
             <div className="flex items-center gap-2">
               <QuickCapture />
               <button
                 onClick={() => setShowNewTask(true)}
-                className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+                className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
               >
                 <Plus size={13} /> Add Task
               </button>
@@ -167,7 +167,7 @@ export default function TodayPage() {
 
           <div className="flex flex-col gap-2">
             {todayTasks.length === 0 && (
-              <p className="text-[13px] text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
+              <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
                 Nothing scheduled today. Add a task to get moving.
               </p>
             )}
@@ -186,7 +186,7 @@ export default function TodayPage() {
           </div>
 
           <div className="mt-8 border border-hairline rounded-lg px-5 py-4 bg-panel">
-            <h2 className="font-display text-[14px] font-semibold text-text mb-3">
+            <h2 className="h6 text-text mb-3">
               How did today go?
             </h2>
             <DayLogEditor key={todayStr} dateStr={todayStr} />
@@ -217,9 +217,9 @@ function StatCard({ label, value, sub, accent }) {
     accent === "stop" ? "text-stop" : accent === "warn" ? "text-warn" : accent === "go" ? "text-go" : "text-text";
   return (
     <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-      <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">{label}</p>
-      <p className={`font-mono-num text-[22px] font-semibold ${color}`}>{value}</p>
-      <p className="text-[11px] text-text-faint mt-0.5">{sub}</p>
+      <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">{label}</p>
+      <p className={`text-stat font-mono-num ${color}`}>{value}</p>
+      <p className="text-caption text-text-faint mt-0.5">{sub}</p>
     </div>
   );
 }
@@ -245,12 +245,12 @@ function TaskRow({ task, project, onStatus, onEdit }) {
         )}
       </button>
       <div className="flex-1 min-w-0">
-        <p className={`text-[13px] text-text ${isDone ? "line-through text-text-faint" : ""}`}>
+        <p className={`text-table text-text ${isDone ? "line-through text-text-faint" : ""}`}>
           {task.title}
         </p>
         <div className="flex items-center gap-2 mt-0.5">
           {project && (
-            <span className="flex items-center gap-1 text-[11px] text-text-faint">
+            <span className="flex items-center gap-1 text-caption text-text-faint">
               <span
                 className="w-1.5 h-1.5 rounded-full inline-block"
                 style={{ background: project.color }}
@@ -259,7 +259,7 @@ function TaskRow({ task, project, onStatus, onEdit }) {
             </span>
           )}
           {task.startTime && (
-            <span className="text-[11px] text-text-faint font-mono-num">
+            <span className="text-caption text-text-faint font-mono-num">
               {task.startTime}–{task.endTime}
             </span>
           )}
@@ -292,8 +292,8 @@ function TaskRow({ task, project, onStatus, onEdit }) {
 function EmptyState() {
   return (
     <div className="border border-dashed border-hairline rounded-lg px-6 py-14 text-center">
-      <p className="font-display text-[16px] text-text mb-2">No projects yet</p>
-      <p className="text-[13px] text-text-faint max-w-sm mx-auto leading-relaxed">
+      <p className="h6 text-text mb-2">No projects yet</p>
+      <p className="text-small text-text-faint max-w-sm mx-auto leading-relaxed">
         Add your first project from the sidebar to start setting goals, scheduling
         tasks, and tracking real capacity instead of wishful thinking.
       </p>

@@ -23,7 +23,7 @@ export default function SubtaskList({ task }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`flex items-center gap-1 text-[11px] transition-colors shrink-0 ${
+        className={`flex items-center gap-1 text-caption transition-colors shrink-0 ${
           subtasks.length > 0 ? "text-brass" : "text-text-faint hover:text-brass"
         }`}
         aria-label="Subtasks"
@@ -36,7 +36,7 @@ export default function SubtaskList({ task }) {
       {open && (
         <div className="mt-2 border border-hairline-soft rounded-md bg-panel-raised px-3 py-2.5 flex flex-col gap-1.5">
           {subtasks.length === 0 && (
-            <p className="text-[11px] text-text-faint leading-relaxed">
+            <p className="text-caption text-text-faint leading-relaxed">
               No subtasks yet. Break this down into steps.
             </p>
           )}
@@ -49,7 +49,7 @@ export default function SubtaskList({ task }) {
                 className="accent-[#3358f4]"
               />
               <span
-                className={`flex-1 text-[12px] ${s.done ? "line-through text-text-faint" : "text-text-dim"}`}
+                className={`flex-1 text-small ${s.done ? "line-through text-text-faint" : "text-text-dim"}`}
               >
                 {s.text}
               </span>
@@ -68,7 +68,7 @@ export default function SubtaskList({ task }) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Add a step…"
-              className="flex-1 bg-transparent text-[12px] text-text placeholder:text-text-faint outline-none min-w-0 border-b border-hairline-soft focus:border-brass pb-1"
+              className="flex-1 bg-transparent text-small text-text placeholder:text-text-faint outline-none min-w-0 border-b border-hairline-soft focus:border-brass pb-1"
             />
             <button type="submit" className="text-brass hover:text-text transition-colors shrink-0">
               <Plus size={13} />

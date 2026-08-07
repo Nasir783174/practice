@@ -56,8 +56,8 @@ export default function MonthlyPlanningPage() {
     <div className="max-w-4xl mx-auto px-8 py-10">
       <header className="mb-6 flex items-center justify-between">
         <div>
-          <p className="text-[11px] uppercase tracking-wider text-text-faint mb-1">Month Overview</p>
-          <h1 className="font-display text-[26px] font-semibold text-text">Monthly Planning</h1>
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1">Month Overview</p>
+          <h1 className="h3 text-text">Monthly Planning</h1>
         </div>
         <div className="flex items-center gap-1">
           <button
@@ -67,7 +67,7 @@ export default function MonthlyPlanningPage() {
           >
             <ChevronLeft size={15} />
           </button>
-          <span className="text-[13px] text-text font-medium w-36 text-center">{monthLabel(anchor)}</span>
+          <span className="text-small font-medium text-text w-36 text-center">{monthLabel(anchor)}</span>
           <button
             onClick={() => setMonthOffset((m) => m + 1)}
             className="p-1.5 border border-hairline rounded-md text-text-faint hover:text-text hover:border-brass/30 transition-colors"
@@ -77,7 +77,7 @@ export default function MonthlyPlanningPage() {
           </button>
           <button
             onClick={() => setMonthOffset(0)}
-            className="text-[11px] text-text-faint hover:text-text px-2 transition-colors"
+            className="text-caption text-text-faint hover:text-text px-2 transition-colors"
           >
             Today
           </button>
@@ -105,7 +105,7 @@ export default function MonthlyPlanningPage() {
           return (
             <div className="flex items-center gap-1">
               <span className={`w-1.5 h-1.5 rounded-full inline-block ${dot}`} />
-              <span className="text-[9px] text-text-faint font-mono-num">
+              <span className="text-badge text-text-faint font-mono-num">
                 {doneCount}/{dayTasks.length}
               </span>
             </div>
@@ -120,10 +120,10 @@ export default function MonthlyPlanningPage() {
         <Legend dot="bg-hairline" label="Upcoming" />
       </div>
 
-      <h2 className="font-display text-[15px] font-semibold text-text mb-3">By Project</h2>
+      <h2 className="h5 text-text mb-3">By Project</h2>
       <div className="flex flex-col gap-3">
         {projectSummaries.length === 0 && (
-          <p className="text-[13px] text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
+          <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
             No tasks scheduled this month yet.
           </p>
         )}
@@ -141,9 +141,9 @@ export default function MonthlyPlanningPage() {
                     className="w-2 h-2 rounded-full inline-block shrink-0"
                     style={{ background: project.color }}
                   />
-                  <span className="text-[13px] text-text truncate">{project.name}</span>
+                  <span className="text-small text-text truncate">{project.name}</span>
                 </div>
-                <span className="text-[11px] text-text-faint font-mono-num shrink-0">
+                <span className="text-caption text-text-faint font-mono-num shrink-0">
                   {pDone}/{pTasks.length} tasks
                 </span>
               </div>
@@ -153,7 +153,7 @@ export default function MonthlyPlanningPage() {
                   style={{ width: `${pPlanned ? Math.round((pCompleted / pPlanned) * 100) : 0}%` }}
                 />
               </div>
-              <p className="text-[11px] text-text-faint mt-1.5">
+              <p className="text-caption text-text-faint mt-1.5">
                 {formatHours(pCompleted)} of {formatHours(pPlanned)} planned
               </p>
             </div>
@@ -168,15 +168,15 @@ function StatCard({ label, value, accent }) {
   const color = accent === "go" ? "text-go" : accent === "brass" ? "text-brass" : "text-text";
   return (
     <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-      <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">{label}</p>
-      <p className={`font-mono-num text-[22px] font-semibold ${color}`}>{value}</p>
+      <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">{label}</p>
+      <p className={`text-stat font-mono-num ${color}`}>{value}</p>
     </div>
   );
 }
 
 function Legend({ dot, label }) {
   return (
-    <span className="flex items-center gap-1.5 text-[11px] text-text-faint">
+    <span className="flex items-center gap-1.5 text-caption text-text-faint">
       <span className={`w-1.5 h-1.5 rounded-full inline-block ${dot}`} />
       {label}
     </span>

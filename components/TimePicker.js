@@ -22,7 +22,7 @@ function to24(h12, m, ampm) {
 }
 
 const selectClass =
-  "bg-panel-raised border border-hairline rounded-md px-2 py-2 text-[13px] text-text font-mono-num outline-none focus:border-brass appearance-none cursor-pointer";
+  "bg-panel-raised border border-hairline rounded-md px-2 py-2 text-input text-text font-mono-num outline-none focus:border-brass appearance-none cursor-pointer";
 
 export default function TimePicker({ label, value, onChange, error }) {
   const { h12, m, ampm } = to12(value);
@@ -31,7 +31,7 @@ export default function TimePicker({ label, value, onChange, error }) {
 
   return (
     <div>
-      <label className="block text-[11px] uppercase tracking-wider text-text-faint mb-1.5">
+      <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
         {label}
       </label>
       <div className={`flex items-center gap-1 ${error ? "[&_select]:border-stop/60" : ""}`}>
@@ -47,7 +47,7 @@ export default function TimePicker({ label, value, onChange, error }) {
             </option>
           ))}
         </select>
-        <span className="text-text-faint text-[13px]">:</span>
+        <span className="text-text-faint text-input">:</span>
         <select
           aria-label={`${label} minute`}
           value={m}

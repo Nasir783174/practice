@@ -78,10 +78,10 @@ export default function PlanningPage() {
     <div className="max-w-3xl mx-auto px-8 py-10">
       <header className="mb-8 flex items-center justify-between">
         <div>
-          <p className="text-[11px] uppercase tracking-wider text-text-faint mb-1">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1">
             Week {weekNumber(anchor)}
           </p>
-          <h1 className="font-display text-[26px] font-semibold text-text">Weekly Planning</h1>
+          <h1 className="h3 text-text">Weekly Planning</h1>
         </div>
         <div className="flex items-center gap-1">
           <button
@@ -92,7 +92,7 @@ export default function PlanningPage() {
           </button>
           <button
             onClick={() => setWeekOffset(0)}
-            className="text-[11px] text-text-faint hover:text-text px-2 transition-colors"
+            className="text-caption text-text-faint hover:text-text px-2 transition-colors"
           >
             Today
           </button>
@@ -107,24 +107,24 @@ export default function PlanningPage() {
 
       <section className="grid grid-cols-4 gap-3 mb-6">
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Planned</p>
-          <p className="font-mono-num text-[22px] font-semibold text-text">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">Planned</p>
+          <p className="text-stat font-mono-num text-text">
             {formatHours(plannedMinutes)}
           </p>
         </div>
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Completed</p>
-          <p className="font-mono-num text-[22px] font-semibold text-go">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">Completed</p>
+          <p className="text-stat font-mono-num text-go">
             {formatHours(completedMinutes)}
           </p>
         </div>
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Completion</p>
-          <p className="font-mono-num text-[22px] font-semibold text-brass">{completionPct}%</p>
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">Completion</p>
+          <p className="text-stat font-mono-num text-brass">{completionPct}%</p>
         </div>
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Avg Mood</p>
-          <p className="font-mono-num text-[22px] font-semibold text-text">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">Avg Mood</p>
+          <p className="text-stat font-mono-num text-text">
             {avgMood ? `${avgMood}/5` : "—"}
           </p>
         </div>
@@ -134,8 +134,8 @@ export default function PlanningPage() {
         <div className="flex items-start gap-2.5 bg-warn/10 border border-warn/30 rounded-lg px-4 py-3 mb-8">
           <TrendingDown size={16} className="text-warn shrink-0 mt-0.5" />
           <div>
-            <p className="text-[12px] font-medium text-text mb-0.5">Pattern detected</p>
-            <p className="text-[12px] text-text-dim leading-relaxed">{feedback}</p>
+            <p className="text-small font-medium text-text mb-0.5">Pattern detected</p>
+            <p className="text-small text-text-dim leading-relaxed">{feedback}</p>
           </div>
         </div>
       )}
@@ -148,15 +148,15 @@ export default function PlanningPage() {
                 className="w-2 h-2 rounded-full inline-block"
                 style={{ background: project.color }}
               />
-              <h3 className="font-display text-[14px] font-semibold text-text">
+              <h3 className="h6 text-text">
                 {project.name}
               </h3>
-              <span className="text-[11px] text-text-faint font-mono-num">
+              <span className="text-caption text-text-faint font-mono-num">
                 {pTasks.filter((t) => t.status === "done").length}/{pTasks.length}
               </span>
             </div>
             {pTasks.length === 0 ? (
-              <p className="text-[12px] text-text-faint pl-4">Nothing scheduled this week.</p>
+              <p className="text-small text-text-faint pl-4">Nothing scheduled this week.</p>
             ) : (
               <div className="flex flex-col gap-1.5">
                 {pTasks
@@ -164,7 +164,7 @@ export default function PlanningPage() {
                   .map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center gap-2.5 pl-1 text-[13px]"
+                      className="flex items-center gap-2.5 pl-1 text-table"
                     >
                       <button onClick={() => setTaskStatus(t.id, t.status === "done" ? "pending" : "done")}>
                         {t.status === "done" ? (
@@ -180,7 +180,7 @@ export default function PlanningPage() {
                       >
                         {t.title}
                       </span>
-                      <span className="text-[11px] text-text-faint font-mono-num shrink-0">
+                      <span className="text-caption text-text-faint font-mono-num shrink-0">
                         {DAY_SHORT[days.findIndex((d) => dateToStr(d) === t.day)] ?? ""}
                       </span>
                     </div>
@@ -190,11 +190,11 @@ export default function PlanningPage() {
           </div>
         ))}
         {projects.length === 0 && (
-          <p className="text-[13px] text-text-faint">Add a project to start planning your week.</p>
+          <p className="text-small text-text-faint">Add a project to start planning your week.</p>
         )}
       </div>
 
-      <h2 className="font-display text-[15px] font-semibold text-text mb-3 mt-10">
+      <h2 className="h5 text-text mb-3 mt-10">
         Weekly Review
       </h2>
       <div className="flex flex-col gap-1.5">
@@ -224,14 +224,14 @@ function WeeklyReviewRow({ dateStr, dayLabel, dayFull, date }) {
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
       >
-        <span className="text-[11px] text-text-faint font-mono-num w-9 shrink-0">{dayLabel}</span>
-        <span className="text-[11px] text-text-faint font-mono-num w-8 shrink-0">
+        <span className="text-caption text-text-faint font-mono-num w-9 shrink-0">{dayLabel}</span>
+        <span className="text-caption text-text-faint font-mono-num w-8 shrink-0">
           {date.getDate()}
         </span>
-        <span className="flex-1 text-[12px] text-text-dim truncate">
+        <span className="flex-1 text-small text-text-dim truncate">
           {log?.note ? log.note : <span className="text-text-faint">No reflection yet</span>}
         </span>
-        <span className="text-[11px] font-mono-num text-brass shrink-0">
+        <span className="text-caption font-mono-num text-brass shrink-0">
           {log?.score ? `${log.score}/5` : "—"}
         </span>
         <ChevronDown
@@ -241,7 +241,7 @@ function WeeklyReviewRow({ dateStr, dayLabel, dayFull, date }) {
       </button>
       {open && (
         <div className="px-3.5 pb-3">
-          <p className="text-[11px] text-text-faint mb-2">{dayFull}</p>
+          <p className="text-caption text-text-faint mb-2">{dayFull}</p>
           <DayLogEditor key={dateStr} dateStr={dateStr} />
         </div>
       )}

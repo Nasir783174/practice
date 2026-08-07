@@ -52,7 +52,7 @@ export default function ProjectPage() {
   if (!project) {
     return (
       <div className="max-w-3xl mx-auto px-8 py-10">
-        <p className="text-[13px] text-text-faint">Project not found.</p>
+        <p className="text-small text-text-faint">Project not found.</p>
       </div>
     );
   }
@@ -108,11 +108,11 @@ export default function ProjectPage() {
               className="w-2.5 h-2.5 rounded-full inline-block"
               style={{ background: project.color }}
             />
-            <span className="text-[11px] uppercase tracking-wider text-text-faint">
+            <span className="text-caption uppercase tracking-wider text-text-faint">
               {project.status}
             </span>
           </div>
-          <h1 className="font-display text-[26px] font-semibold text-text">
+          <h1 className="h3 text-text">
             {project.name}
           </h1>
         </div>
@@ -128,18 +128,18 @@ export default function ProjectPage() {
       {/* Progress */}
       <section className="grid grid-cols-2 gap-3 mb-8">
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Goals</p>
-          <p className="font-mono-num text-[22px] font-semibold text-text">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">Goals</p>
+          <p className="text-stat font-mono-num text-text">
             {goalsDone}/{project.goals.length}
           </p>
-          <p className="text-[11px] text-text-faint mt-0.5">completed</p>
+          <p className="text-caption text-text-faint mt-0.5">completed</p>
         </div>
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">Time Invested</p>
-          <p className="font-mono-num text-[22px] font-semibold text-brass">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">Time Invested</p>
+          <p className="text-stat font-mono-num text-brass">
             {formatHours(doneEstimated)}
           </p>
-          <p className="text-[11px] text-text-faint mt-0.5">
+          <p className="text-caption text-text-faint mt-0.5">
             of {formatHours(totalEstimated)} planned
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function ProjectPage() {
 
       {/* Goals */}
       <section className="mb-8">
-        <h2 className="font-display text-[15px] font-semibold text-text mb-3">Goals</h2>
+        <h2 className="h5 text-text mb-3">Goals</h2>
         <div className="flex flex-col gap-2 mb-3">
           {project.goals.map((g) => (
             <label
@@ -160,13 +160,13 @@ export default function ProjectPage() {
                 onChange={() => toggleGoal(g.id)}
                 className="accent-[#3358f4]"
               />
-              <span className={`text-[13px] ${g.done ? "line-through text-text-faint" : "text-text"}`}>
+              <span className={`text-table ${g.done ? "line-through text-text-faint" : "text-text"}`}>
                 {g.text}
               </span>
             </label>
           ))}
           {project.goals.length === 0 && (
-            <p className="text-[12px] text-text-faint">No goals set yet.</p>
+            <p className="text-small text-text-faint">No goals set yet.</p>
           )}
         </div>
         <form onSubmit={addGoal} className="flex gap-2">
@@ -174,11 +174,11 @@ export default function ProjectPage() {
             value={newGoalText}
             onChange={(e) => setNewGoalText(e.target.value)}
             placeholder="Add a goal…"
-            className="flex-1 bg-panel-raised border border-hairline rounded-md px-3 py-1.5 text-[12px] text-text placeholder:text-text-faint outline-none focus:border-brass"
+            className="flex-1 bg-panel-raised border border-hairline rounded-md px-3 py-1.5 text-input text-text placeholder:text-text-faint outline-none focus:border-brass"
           />
           <button
             type="submit"
-            className="text-[12px] text-brass hover:text-text px-2 transition-colors"
+            className="text-small text-brass hover:text-text px-2 transition-colors"
           >
             Add
           </button>
@@ -188,7 +188,7 @@ export default function ProjectPage() {
       {/* Pending comments / notes */}
       {pendingComments.length > 0 && (
         <section className="mb-8">
-          <h2 className="font-display text-[15px] font-semibold text-text mb-3 flex items-center gap-1.5">
+          <h2 className="h5 text-text mb-3 flex items-center gap-1.5">
             <MessageSquareText size={15} className="text-brass" />
             Notes waiting for review ({pendingComments.length})
           </h2>
@@ -198,7 +198,7 @@ export default function ProjectPage() {
                 key={c.id}
                 className="flex items-center gap-2 bg-panel-raised border border-brass/20 rounded-md px-3 py-2.5"
               >
-                <span className="flex-1 text-[13px] text-text">{c.text}</span>
+                <span className="flex-1 text-table text-text">{c.text}</span>
                 <button
                   onClick={() => convertCommentToTask(c)}
                   className="text-text-faint hover:text-brass transition-colors shrink-0"
@@ -221,12 +221,12 @@ export default function ProjectPage() {
 
       {/* Tasks */}
       <div className="flex items-center justify-between mb-3">
-        <h2 className="font-display text-[15px] font-semibold text-text">Tasks</h2>
+        <h2 className="h5 text-text">Tasks</h2>
         <div className="flex items-center gap-2">
           <QuickCapture defaultProjectId={id} />
           <button
             onClick={() => setShowNewTask(true)}
-            className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+            className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
           >
             <Plus size={13} /> Add Task
           </button>
@@ -235,7 +235,7 @@ export default function ProjectPage() {
 
       <div className="flex flex-col gap-2">
         {projectTasks.length === 0 && (
-          <p className="text-[13px] text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
+          <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
             No tasks yet for this project.
           </p>
         )}
@@ -254,10 +254,10 @@ export default function ProjectPage() {
               )}
             </button>
             <div className="flex-1 min-w-0">
-              <p className={`text-[13px] text-text ${t.status === "done" ? "line-through text-text-faint" : ""}`}>
+              <p className={`text-table text-text ${t.status === "done" ? "line-through text-text-faint" : ""}`}>
                 {t.title}
               </p>
-              <div className="flex items-center gap-2 mt-0.5 text-[11px] text-text-faint font-mono-num">
+              <div className="flex items-center gap-2 mt-0.5 text-caption text-text-faint font-mono-num">
                 {t.day && <span>{t.day}</span>}
                 {t.startTime && <span>{t.startTime}–{t.endTime}</span>}
                 <span>{formatHours(t.estimatedMinutes || 0)}</span>

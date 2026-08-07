@@ -52,10 +52,10 @@ export default function CapacityPage() {
   return (
     <div className="max-w-3xl mx-auto px-8 py-10">
       <header className="mb-8">
-        <h1 className="font-display text-[26px] font-semibold text-text mb-1.5">
+        <h1 className="h3 text-text mb-1.5">
           Capacity
         </h1>
-        <p className="text-[13px] text-text-dim leading-relaxed">
+        <p className="text-small text-text-dim leading-relaxed">
           Tell it what already owns your day — office, sleep, gym — so scheduling
           reflects real hours, not wishful thinking.
         </p>
@@ -63,22 +63,22 @@ export default function CapacityPage() {
 
       <section className="grid grid-cols-2 gap-3 mb-8">
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Fixed Commitments
           </p>
-          <p className="font-mono-num text-[22px] font-semibold text-text">
+          <p className="text-stat font-mono-num text-text">
             {formatHours(totalFixed * 60)}
           </p>
-          <p className="text-[11px] text-text-faint mt-0.5">per applicable day</p>
+          <p className="text-caption text-text-faint mt-0.5">per applicable day</p>
         </div>
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
-          <p className="text-[10px] uppercase tracking-wider text-text-faint mb-1.5">
+          <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Available
           </p>
-          <p className={`font-mono-num text-[22px] font-semibold ${freePerDay <= 0 ? "text-stop" : "text-go"}`}>
+          <p className={`text-stat font-mono-num ${freePerDay <= 0 ? "text-stop" : "text-go"}`}>
             {formatHours(freePerDay * 60)}
           </p>
-          <p className="text-[11px] text-text-faint mt-0.5">before scheduling tasks</p>
+          <p className="text-caption text-text-faint mt-0.5">before scheduling tasks</p>
         </div>
       </section>
 
@@ -89,9 +89,9 @@ export default function CapacityPage() {
             className="flex items-center gap-3 border border-hairline rounded-md px-3.5 py-3 bg-panel"
           >
             <div className="flex-1">
-              <p className="text-[13px] text-text">{b.name}</p>
+              <p className="text-table text-text">{b.name}</p>
               {b.startTime && (
-                <p className="text-[11px] text-brass font-mono-num mt-0.5">
+                <p className="text-caption text-brass font-mono-num mt-0.5">
                   {b.startTime}–{b.endTime}
                 </p>
               )}
@@ -99,7 +99,7 @@ export default function CapacityPage() {
                 {DAY_LABELS.map((lbl, i) => (
                   <span
                     key={i}
-                    className={`text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-mono-num ${
+                    className={`text-badge w-5 h-5 rounded-full flex items-center justify-center font-mono-num ${
                       b.days.includes(i)
                         ? "bg-brass/20 text-brass"
                         : "text-text-faint"
@@ -110,7 +110,7 @@ export default function CapacityPage() {
                 ))}
               </div>
             </div>
-            <span className="font-mono-num text-[13px] text-text-dim shrink-0">
+            <span className="text-table font-mono-num text-text-dim shrink-0">
               {formatHours(b.hours * 60)}
             </span>
             <button
@@ -122,28 +122,28 @@ export default function CapacityPage() {
           </div>
         ))}
         {capacityBlocks.length === 0 && (
-          <p className="text-[13px] text-text-faint">No fixed commitments added yet.</p>
+          <p className="text-small text-text-faint">No fixed commitments added yet.</p>
         )}
       </div>
 
       <form onSubmit={addBlock} className="border border-hairline rounded-lg p-4 bg-panel">
-        <h2 className="font-display text-[13px] font-semibold text-text mb-3">
+        <h2 className="h6 text-text mb-3">
           Add a fixed commitment
         </h2>
         <div className="grid grid-cols-3 gap-3 mb-3">
           <div>
-            <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1">
+            <label className="block text-caption uppercase tracking-wider text-text-faint mb-1">
               Name
             </label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Office"
-              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text placeholder:text-text-faint outline-none focus:border-brass"
+              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text placeholder:text-text-faint outline-none focus:border-brass"
             />
           </div>
           <div>
-            <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1">
+            <label className="block text-caption uppercase tracking-wider text-text-faint mb-1">
               Hours / day
             </label>
             <input
@@ -153,27 +153,27 @@ export default function CapacityPage() {
               step="0.5"
               value={hours}
               onChange={(e) => setHours(e.target.value)}
-              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text font-mono-num outline-none focus:border-brass"
+              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text font-mono-num outline-none focus:border-brass"
             />
           </div>
           <div>
-            <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1">
+            <label className="block text-caption uppercase tracking-wider text-text-faint mb-1">
               Starts at (optional)
             </label>
             <input
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-[13px] text-text font-mono-num outline-none focus:border-brass"
+              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text font-mono-num outline-none focus:border-brass"
             />
           </div>
         </div>
-        <p className="text-[11px] text-text-faint mb-3 -mt-1.5">
+        <p className="text-caption text-text-faint mb-3 -mt-1.5">
           Give it a start time so it shows up as a booked block when you&apos;re
           scheduling tasks. Leave blank if the timing varies.
         </p>
         <div className="mb-4">
-          <label className="block text-[10px] uppercase tracking-wider text-text-faint mb-1.5">
+          <label className="block text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Applies on
           </label>
           <div className="flex gap-1.5">
@@ -182,7 +182,7 @@ export default function CapacityPage() {
                 type="button"
                 key={i}
                 onClick={() => toggleDay(i)}
-                className={`w-7 h-7 rounded-full text-[10px] font-mono-num transition-colors ${
+                className={`w-7 h-7 rounded-full text-badge font-mono-num transition-colors ${
                   days.includes(i)
                     ? "bg-brass text-white"
                     : "bg-panel-raised text-text-faint border border-hairline"
@@ -195,7 +195,7 @@ export default function CapacityPage() {
         </div>
         <button
           type="submit"
-          className="flex items-center gap-1.5 text-[12px] font-medium bg-brass text-white rounded-md px-3 py-2 hover:brightness-110 transition-all"
+          className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-2 hover:brightness-110 transition-all"
         >
           <Plus size={13} /> Add commitment
         </button>

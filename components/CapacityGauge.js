@@ -16,11 +16,11 @@ export default function CapacityGauge({ capacity, compact = false, overCapacity 
   return (
     <div>
       <div className="flex items-baseline justify-between mb-1.5">
-        <span className="text-[10px] uppercase tracking-wider text-text-faint font-medium">
+        <span className="text-caption uppercase tracking-wider text-text-faint">
           Today&apos;s Capacity
         </span>
         <span
-          className="font-mono-num text-[12px] font-medium"
+          className="font-mono-num text-caption"
           style={{ color: stateColor }}
         >
           {formatHours(freeMinutes)} free
@@ -39,7 +39,7 @@ export default function CapacityGauge({ capacity, compact = false, overCapacity 
         </div>
       </div>
       {!compact && (
-        <div className="flex justify-between mt-1.5 text-[10px] text-text-faint font-mono-num">
+        <div className="flex justify-between mt-1.5 text-caption text-text-faint font-mono-num">
           <span>0h</span>
           <span>{formatHours(usedMinutes)} used</span>
           <span>24h</span>
