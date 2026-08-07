@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #10131a;
+  --panel: #171b25;
+  --panel-raised: #1d222e;
+  --hairline: #282e3c;
+  --hairline-soft: #1f2430;
+  --text: #e9e7e1;
+  --text-dim: #9198ab;
+  --text-faint: #5b6275;
+  --brass: #c9a050;
+  --brass-dim: #8a7040;
+  --signal-go: #6fa88a;
+  --signal-go-dim: #35473e;
+  --signal-stop: #c97066;
+  --signal-stop-dim: #4a302c;
+  --signal-warn: #d9a441;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel-raised: var(--panel-raised);
+  --color-hairline: var(--hairline);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  --color-text-faint: var(--text-faint);
+  --color-brass: var(--brass);
+  --color-brass-dim: var(--brass-dim);
+  --color-go: var(--signal-go);
+  --color-go-dim: var(--signal-go-dim);
+  --color-stop: var(--signal-stop);
+  --color-stop-dim: var(--signal-stop-dim);
+  --color-warn: var(--signal-warn);
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: var(--brass-dim);
+  color: var(--text);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
