@@ -6,6 +6,7 @@ import { useAppData } from "@/lib/AppDataContext";
 import { formatHours } from "@/lib/scheduler";
 import NewTaskModal from "@/components/NewTaskModal";
 import QuickCapture from "@/components/QuickCapture";
+import TaskNotes from "@/components/TaskNotes";
 import {
   Plus,
   CheckCircle2,
@@ -13,6 +14,7 @@ import {
   Trash2,
   MessageSquareText,
   ArrowRightCircle,
+  Pencil,
   X,
 } from "lucide-react";
 
@@ -36,6 +38,7 @@ export default function ProjectPage() {
     addTask,
   } = useAppData();
   const [showNewTask, setShowNewTask] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
   const [newGoalText, setNewGoalText] = useState("");
 
   const project = projects.find((p) => p.id === id);
@@ -44,7 +47,7 @@ export default function ProjectPage() {
     [tasks, id]
   );
   const pendingComments = useMemo(
-    () => comments.filter((c) => c.projectId === id && !c.resolved),
+    () => comments.filter((c) => c.projectId === id && !c.taskId && !c.resolved),
     [comments, id]
   );
 
@@ -262,6 +265,15 @@ export default function ProjectPage() {
                 <span>{formatHours(t.estimatedMinutes || 0)}</span>
               </div>
             </div>
+            <TaskNotes task={t} />
+            <button
+              onClick={() => setEditingTask(t)}
+              className="text-text-faint hover:text-brass transition-colors shrink-0"
+              aria-label="Edit task"
+              title="Edit"
+            >
+              <Pencil size={14} />
+            </button>
             <button
               onClick={() => removeTask(t.id)}
               className="text-text-faint hover:text-stop transition-colors shrink-0"
@@ -277,6 +289,15 @@ export default function ProjectPage() {
           projectId={id}
           projects={[project]}
           onClose={() => setShowNewTask(false)}
+        />
+      )}
+
+      {editingTask && (
+        <NewTaskModal
+          task={editingTask}
+          projectId={id}
+          projects={[project]}
+          onClose={() => setEditingTask(null)}
         />
       )}
     </div>

@@ -1,26 +1,34 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Modal from "./Modal";
 import TimePicker from "./TimePicker";
 import DayTimeline from "./DayTimeline";
 import { useAppData } from "@/lib/AppDataContext";
 import { dateToStr, toMinutes, toHHMM, formatHours, suggestSlot } from "@/lib/scheduler";
 
-export default function NewTaskModal({ projectId, projects, onClose, onCreated }) {
-  const { tasks, capacityBlocks, addTask } = useAppData();
-  const [title, setTitle] = useState("");
-  const [selectedProject, setSelectedProject] = useState(projectId || (projects?.[0]?.id ?? ""));
-  const [day, setDay] = useState(dateToStr(new Date()));
-  const [range, setRange] = useState({ startTime: "09:00", endTime: "10:00" });
+// Pass a `task` to edit it in place; omit it to create a new one.
+export default function NewTaskModal({ task, projectId, projects, onClose, onCreated }) {
+  const { tasks, capacityBlocks, addTask, editTask } = useAppData();
+  const isEditing = !!task;
+  const [title, setTitle] = useState(task?.title || "");
+  const [selectedProject, setSelectedProject] = useState(
+    task?.projectId || projectId || (projects?.[0]?.id ?? "")
+  );
+  const [day, setDay] = useState(task?.day || dateToStr(new Date()));
+  const [range, setRange] = useState({
+    startTime: task?.startTime || "09:00",
+    endTime: task?.endTime || "10:00",
+  });
   const [touched, setTouched] = useState(false);
+  const firstRun = useRef(true);
 
   const dayObj = useMemo(() => new Date(day + "T00:00:00"), [day]);
   const dow = dayObj.getDay();
 
   const tasksForDay = useMemo(
-    () => tasks.filter((t) => t.day === day && t.status !== "skipped"),
-    [tasks, day]
+    () => tasks.filter((t) => t.day === day && t.status !== "skipped" && t.id !== task?.id),
+    [tasks, day, task?.id]
   );
 
   // Busy blocks for this day: fixed capacity commitments (that have a clock
@@ -40,8 +48,13 @@ export default function NewTaskModal({ projectId, projects, onClose, onCreated }
 
   // Whenever the day changes, drop in the next free 1-hour slot instead of
   // leaving whatever was picked for the previous day (which may not even be
-  // free anymore).
+  // free anymore). Skipped on the very first render when editing, so opening
+  // the modal doesn't overwrite the task's already-saved time.
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      if (isEditing) return;
+    }
     const suggestion = suggestSlot(dayObj, capacityBlocks, tasksForDay, 60);
     if (suggestion.found) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- picking a fresh default slot when the day changes isn't derivable from render
@@ -73,20 +86,25 @@ export default function NewTaskModal({ projectId, projects, onClose, onCreated }
     e.preventDefault();
     setTouched(true);
     if (!title.trim() || !selectedProject || conflict) return;
-    addTask({
+    const payload = {
       projectId: selectedProject,
       title: title.trim(),
       estimatedMinutes,
       day,
       startTime: range.startTime,
       endTime: range.endTime,
-    });
+    };
+    if (isEditing) {
+      editTask({ ...task, ...payload });
+    } else {
+      addTask(payload);
+    }
     onCreated?.();
     onClose();
   };
 
   return (
-    <Modal title="New Task" onClose={onClose} width="max-w-2xl">
+    <Modal title={isEditing ? "Edit Task" : "New Task"} onClose={onClose} width="max-w-2xl">
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div className="grid sm:grid-cols-2 gap-4">
           {!projectId && (
@@ -179,7 +197,7 @@ export default function NewTaskModal({ projectId, projects, onClose, onCreated }
           disabled={!title.trim() || !!conflict}
           className="mt-1 bg-brass text-ink font-medium text-[13px] rounded-md py-2.5 hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          Add Task
+          {isEditing ? "Save Changes" : "Add Task"}
         </button>
       </form>
     </Modal>

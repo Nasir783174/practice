@@ -10,12 +10,14 @@ import {
 import CapacityGauge from "@/components/CapacityGauge";
 import NewTaskModal from "@/components/NewTaskModal";
 import QuickCapture from "@/components/QuickCapture";
+import TaskNotes from "@/components/TaskNotes";
 import {
   Plus,
   CheckCircle2,
   Circle,
   SkipForward,
   Sparkles,
+  Pencil,
 } from "lucide-react";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -23,6 +25,7 @@ const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frid
 export default function TodayPage() {
   const { projects, tasks, capacityBlocks, setTaskStatus } = useAppData();
   const [showNewTask, setShowNewTask] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
 
   const today = useMemo(() => new Date(), []);
   const todayStr = dateToStr(today);
@@ -127,6 +130,7 @@ export default function TodayPage() {
                   task={t}
                   project={project}
                   onStatus={(status) => setTaskStatus(t.id, status)}
+                  onEdit={() => setEditingTask(t)}
                 />
               );
             })}
@@ -138,6 +142,14 @@ export default function TodayPage() {
         <NewTaskModal
           projects={projects}
           onClose={() => setShowNewTask(false)}
+        />
+      )}
+
+      {editingTask && (
+        <NewTaskModal
+          task={editingTask}
+          projects={projects}
+          onClose={() => setEditingTask(null)}
         />
       )}
     </div>
@@ -156,7 +168,7 @@ function StatCard({ label, value, sub, accent }) {
   );
 }
 
-function TaskRow({ task, project, onStatus }) {
+function TaskRow({ task, project, onStatus, onEdit }) {
   const isDone = task.status === "done";
   const isSkipped = task.status === "skipped";
   return (
@@ -197,6 +209,15 @@ function TaskRow({ task, project, onStatus }) {
           )}
         </div>
       </div>
+      <TaskNotes task={task} />
+      <button
+        onClick={onEdit}
+        className="text-text-faint hover:text-brass transition-colors shrink-0"
+        aria-label="Edit task"
+        title="Edit"
+      >
+        <Pencil size={14} />
+      </button>
       {!isDone && !isSkipped && (
         <button
           onClick={() => onStatus("skipped")}
