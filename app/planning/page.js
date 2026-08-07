@@ -75,7 +75,7 @@ export default function PlanningPage() {
     : null;
 
   return (
-    <div className="max-w-3xl mx-auto px-8 py-10">
+    <div className="w-full px-8 lg:px-12 py-10">
       <header className="mb-8 flex items-center justify-between">
         <div>
           <p className="text-caption uppercase tracking-wider text-text-faint mb-1">

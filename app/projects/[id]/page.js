@@ -51,7 +51,7 @@ export default function ProjectPage() {
 
   if (!project) {
     return (
-      <div className="max-w-3xl mx-auto px-8 py-10">
+      <div className="w-full px-8 lg:px-12 py-10">
         <p className="text-small text-text-faint">Project not found.</p>
       </div>
     );
@@ -100,7 +100,7 @@ export default function ProjectPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-8 py-10">
+    <div className="w-full px-8 lg:px-12 py-10">
       <header className="mb-8 flex items-start justify-between">
         <div>
           <div className="flex items-center gap-2 mb-1">

@@ -50,7 +50,7 @@ export default function CapacityPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-8 py-10">
+    <div className="w-full px-8 lg:px-12 py-10">
       <header className="mb-8">
         <h1 className="h3 text-text mb-1.5">
           Capacity

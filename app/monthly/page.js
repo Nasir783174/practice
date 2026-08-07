@@ -53,7 +53,7 @@ export default function MonthlyPlanningPage() {
   const todayStr = dateToStr(new Date());
 
   return (
-    <div className="max-w-4xl mx-auto px-8 py-10">
+    <div className="w-full px-8 lg:px-12 py-10">
       <header className="mb-6 flex items-center justify-between">
         <div>
           <p className="text-caption uppercase tracking-wider text-text-faint mb-1">Month Overview</p>
