@@ -96,146 +96,144 @@ export default function CalendarPage() {
         </div>
       </header>
 
-      <>
-          <MonthGrid
-            anchor={anchor}
-            selectedDay={selectedDay}
-            onSelectDay={setSelectedDay}
-            renderBadge={(dStr) => {
-              const dayTasks = tasksByDay[dStr] || [];
-              if (dayTasks.length === 0) return null;
-              const projectColors = [
-                ...new Set(
-                  dayTasks
-                    .map((t) => projectOf(t.projectId)?.color)
-                    .filter(Boolean),
-                ),
-              ];
-              return (
-                <div className="flex flex-wrap items-center gap-0.5">
-                  {projectColors.slice(0, 4).map((c, i) => (
-                    <span
-                      key={i}
-                      className="w-1.5 h-1.5 rounded-full inline-block"
-                      style={{ background: c }}
-                    />
-                  ))}
-                  {dayTasks.length > 4 && (
-                    <span className="text-badge text-text-faint ml-0.5">
-                      +{dayTasks.length - 4}
-                    </span>
-                  )}
-                </div>
-              );
-            }}
-          />
-
-          <div className="mt-6">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="h5 text-text">
-                {selectedLabel}
-              </h2>
-              <button
-                onClick={() => setShowNewTask(true)}
-                className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
-              >
-                <Plus size={13} /> Add Task
-              </button>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              {selectedTasks.length === 0 && (
-                <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
-                  Nothing scheduled this day.
-                </p>
+      <MonthGrid
+        anchor={anchor}
+        selectedDay={selectedDay}
+        onSelectDay={setSelectedDay}
+        renderBadge={(dStr) => {
+          const dayTasks = tasksByDay[dStr] || [];
+          if (dayTasks.length === 0) return null;
+          const projectColors = [
+            ...new Set(
+              dayTasks
+                .map((t) => projectOf(t.projectId)?.color)
+                .filter(Boolean),
+            ),
+          ];
+          return (
+            <div className="flex flex-wrap items-center gap-0.5">
+              {projectColors.slice(0, 4).map((c, i) => (
+                <span
+                  key={i}
+                  className="w-1.5 h-1.5 rounded-full inline-block"
+                  style={{ background: c }}
+                />
+              ))}
+              {dayTasks.length > 4 && (
+                <span className="text-badge text-text-faint ml-0.5">
+                  +{dayTasks.length - 4}
+                </span>
               )}
-              {selectedTasks.map((t) => {
-                const project = projectOf(t.projectId);
-                const isDone = t.status === "done";
-                return (
-                  <div
-                    key={t.id}
-                    className={`flex items-center gap-3 border border-hairline rounded-md px-3.5 py-3 ${
-                      isDone ? "bg-go-dim/20 border-go/20" : "bg-panel"
-                    }`}
-                  >
-                    <button
-                      onClick={() =>
-                        setTaskStatus(t.id, isDone ? "pending" : "done")
-                      }
-                      className="shrink-0"
-                      aria-label="Toggle done"
-                    >
-                      {isDone ? (
-                        <CheckCircle2 size={18} className="text-go" />
-                      ) : (
-                        <Circle
-                          size={18}
-                          className="text-text-faint hover:text-brass transition-colors"
-                        />
-                      )}
-                    </button>
-                    <div className="flex-1 min-w-0">
-                      <p
-                        className={`text-table text-text ${isDone ? "line-through text-text-faint" : ""}`}
-                      >
-                        {t.title}
-                      </p>
-                      <div className="flex items-center gap-2 mt-0.5">
-                        {project && (
-                          <span className="flex items-center gap-1 text-caption text-text-faint">
-                            <span
-                              className="w-1.5 h-1.5 rounded-full inline-block"
-                              style={{ background: project.color }}
-                            />
-                            {project.name}
-                          </span>
-                        )}
-                        {t.startTime && (
-                          <span className="text-caption text-text-faint font-mono-num">
-                            {t.startTime}–{t.endTime}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <SubtaskList task={t} />
-                    <TaskNotes task={t} />
-                    <button
-                      onClick={() => setEditingTask(t)}
-                      className="text-text-faint hover:text-brass transition-colors shrink-0"
-                      aria-label="Edit task"
-                      title="Edit"
-                    >
-                      <Pencil size={14} />
-                    </button>
-                    <button
-                      onClick={() => removeTask(t.id)}
-                      className="text-text-faint hover:text-stop transition-colors shrink-0"
-                      aria-label="Delete task"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                );
-              })}
             </div>
-          </div>
+          );
+        }}
+      />
 
-          {showNewTask && (
-            <NewTaskModal
-              projects={projects}
-              initialDay={selectedDay}
-              onClose={() => setShowNewTask(false)}
-            />
+      <div className="mt-6">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="h5 text-text">
+            {selectedLabel}
+          </h2>
+          <button
+            onClick={() => setShowNewTask(true)}
+            className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
+          >
+            <Plus size={13} /> Add Task
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {selectedTasks.length === 0 && (
+            <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
+              Nothing scheduled this day.
+            </p>
           )}
-          {editingTask && (
-            <NewTaskModal
-              task={editingTask}
-              projects={projects}
-              onClose={() => setEditingTask(null)}
-            />
-          )}
-        </>
+          {selectedTasks.map((t) => {
+            const project = projectOf(t.projectId);
+            const isDone = t.status === "done";
+            return (
+              <div
+                key={t.id}
+                className={`flex items-center gap-3 border border-hairline rounded-md px-3.5 py-3 ${
+                  isDone ? "bg-go-dim/20 border-go/20" : "bg-panel"
+                }`}
+              >
+                <button
+                  onClick={() =>
+                    setTaskStatus(t.id, isDone ? "pending" : "done")
+                  }
+                  className="shrink-0"
+                  aria-label="Toggle done"
+                >
+                  {isDone ? (
+                    <CheckCircle2 size={18} className="text-go" />
+                  ) : (
+                    <Circle
+                      size={18}
+                      className="text-text-faint hover:text-brass transition-colors"
+                    />
+                  )}
+                </button>
+                <div className="flex-1 min-w-0">
+                  <p
+                    className={`text-table text-text ${isDone ? "line-through text-text-faint" : ""}`}
+                  >
+                    {t.title}
+                  </p>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    {project && (
+                      <span className="flex items-center gap-1 text-caption text-text-faint">
+                        <span
+                          className="w-1.5 h-1.5 rounded-full inline-block"
+                          style={{ background: project.color }}
+                        />
+                        {project.name}
+                      </span>
+                    )}
+                    {t.startTime && (
+                      <span className="text-caption text-text-faint font-mono-num">
+                        {t.startTime}–{t.endTime}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <SubtaskList task={t} />
+                <TaskNotes task={t} />
+                <button
+                  onClick={() => setEditingTask(t)}
+                  className="text-text-faint hover:text-brass transition-colors shrink-0"
+                  aria-label="Edit task"
+                  title="Edit"
+                >
+                  <Pencil size={14} />
+                </button>
+                <button
+                  onClick={() => removeTask(t.id)}
+                  className="text-text-faint hover:text-stop transition-colors shrink-0"
+                  aria-label="Delete task"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {showNewTask && (
+        <NewTaskModal
+          projects={projects}
+          initialDay={selectedDay}
+          onClose={() => setShowNewTask(false)}
+        />
+      )}
+      {editingTask && (
+        <NewTaskModal
+          task={editingTask}
+          projects={projects}
+          onClose={() => setEditingTask(null)}
+        />
+      )}
     </div>
   );
 }
