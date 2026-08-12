@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAppData } from "@/lib/AppDataContext";
 import { formatHours } from "@/lib/scheduler";
 import { uid } from "@/lib/dataService";
@@ -17,14 +17,29 @@ function addHoursToTime(hhmm, hours) {
 }
 
 export default function CapacityPage() {
-  const { capacityBlocks, updateCapacityBlocks } = useAppData();
+  const { capacityBlocks, updateCapacityBlocks, settings, updateSettings } = useAppData();
   const [name, setName] = useState("");
   const [hours, setHours] = useState(1);
   const [startTime, setStartTime] = useState("");
   const [days, setDays] = useState([0, 1, 2, 3, 4, 5, 6]);
+  const [workingHoursInput, setWorkingHoursInput] = useState(settings.dailyWorkingHours ?? "");
 
   const totalFixed = capacityBlocks.reduce((s, b) => s + Number(b.hours || 0), 0);
-  const freePerDay = Math.max(0, 24 - totalFixed);
+  const hasWorkingHours = settings.dailyWorkingHours != null;
+  const freePerDay = hasWorkingHours ? Math.max(0, settings.dailyWorkingHours - totalFixed) : null;
+
+  // Keep the input in sync once settings finish loading from localStorage
+  // (they start out null on first render, then hydrate a moment later).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing the input once settings hydrate from localStorage isn't derivable from render
+    setWorkingHoursInput(settings.dailyWorkingHours ?? "");
+  }, [settings.dailyWorkingHours]);
+
+  const saveWorkingHours = (e) => {
+    e.preventDefault();
+    const val = workingHoursInput === "" ? null : Number(workingHoursInput);
+    updateSettings({ dailyWorkingHours: val });
+  };
 
   const toggleDay = (d) => {
     setDays((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d].sort()));
@@ -56,10 +71,50 @@ export default function CapacityPage() {
           Capacity
         </h1>
         <p className="text-small text-text-dim leading-relaxed">
-          Tell it what already owns your day — office, sleep, gym — so scheduling
-          reflects real hours, not wishful thinking.
+          Everything here is manual — you tell it what already owns your day
+          and how many hours you actually want to work, so scheduling reflects
+          real hours, not an auto-assumed 24-hour day.
         </p>
       </header>
+
+      <form
+        onSubmit={saveWorkingHours}
+        className="border border-hairline rounded-lg p-4 bg-panel mb-6"
+      >
+        <h2 className="h6 text-text mb-1">Daily working hours</h2>
+        <p className="text-caption text-text-faint mb-3 leading-relaxed">
+          How many hours a day do you actually want to work? Nothing is
+          assumed — set this yourself, and change it any time.
+        </p>
+        <div className="flex items-end gap-3">
+          <div className="w-40">
+            <label className="block text-caption uppercase tracking-wider text-text-faint mb-1">
+              Hours / day
+            </label>
+            <input
+              type="number"
+              min="0"
+              max="24"
+              step="0.5"
+              placeholder="e.g. 8"
+              value={workingHoursInput}
+              onChange={(e) => setWorkingHoursInput(e.target.value)}
+              className="w-full bg-panel-raised border border-hairline rounded-md px-3 py-2 text-input text-text font-mono-num outline-none focus:border-brass"
+            />
+          </div>
+          <button
+            type="submit"
+            className="text-btn bg-brass text-white rounded-md px-3 py-2 hover:brightness-110 transition-all"
+          >
+            Save
+          </button>
+          {hasWorkingHours && (
+            <span className="text-caption text-go font-mono-num pb-2.5">
+              Currently set to {formatHours(settings.dailyWorkingHours * 60)}
+            </span>
+          )}
+        </div>
+      </form>
 
       <section className="grid grid-cols-2 gap-3 mb-8">
         <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-4 py-3.5">
@@ -75,10 +130,19 @@ export default function CapacityPage() {
           <p className="text-caption uppercase tracking-wider text-text-faint mb-1.5">
             Available
           </p>
-          <p className={`text-stat font-mono-num ${freePerDay <= 0 ? "text-stop" : "text-go"}`}>
-            {formatHours(freePerDay * 60)}
-          </p>
-          <p className="text-caption text-text-faint mt-0.5">before scheduling tasks</p>
+          {hasWorkingHours ? (
+            <>
+              <p className={`text-stat font-mono-num ${freePerDay <= 0 ? "text-stop" : "text-go"}`}>
+                {formatHours(freePerDay * 60)}
+              </p>
+              <p className="text-caption text-text-faint mt-0.5">before scheduling tasks</p>
+            </>
+          ) : (
+            <>
+              <p className="text-stat font-mono-num text-text-faint">—</p>
+              <p className="text-caption text-text-faint mt-0.5">set your working hours above</p>
+            </>
+          )}
         </div>
       </section>
 

@@ -1,9 +1,26 @@
 "use client";
 
+import Link from "next/link";
+import { Gauge } from "lucide-react";
 import { formatHours } from "@/lib/scheduler";
 
 export default function CapacityGauge({ capacity, compact = false, overCapacity = false }) {
-  const { totalMinutes, usedMinutes, freeMinutes } = capacity;
+  const { configured, totalMinutes, usedMinutes, freeMinutes } = capacity;
+
+  // Nothing computed until the user sets their own daily working hours —
+  // no silent fallback to a 24h day.
+  if (!configured) {
+    return (
+      <Link
+        href="/capacity"
+        className="flex items-center gap-2 text-caption text-text-faint hover:text-brass border border-dashed border-hairline hover:border-brass/40 rounded-md px-3 py-2 transition-colors"
+      >
+        <Gauge size={13} className="shrink-0" />
+        Set your daily working hours to see capacity
+      </Link>
+    );
+  }
+
   const usedPct = Math.min(100, (usedMinutes / totalMinutes) * 100);
 
   let state = "go";
@@ -42,7 +59,7 @@ export default function CapacityGauge({ capacity, compact = false, overCapacity 
         <div className="flex justify-between mt-1.5 text-caption text-text-faint font-mono-num">
           <span>0h</span>
           <span>{formatHours(usedMinutes)} used</span>
-          <span>24h</span>
+          <span>{formatHours(totalMinutes)}</span>
         </div>
       )}
     </div>

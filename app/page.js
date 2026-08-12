@@ -28,7 +28,7 @@ import {
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export default function TodayPage() {
-  const { projects, tasks, capacityBlocks, setTaskStatus, applyTaskPlacements } = useAppData();
+  const { projects, tasks, capacityBlocks, settings, setTaskStatus, applyTaskPlacements } = useAppData();
   const [showNewTask, setShowNewTask] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [scheduling, setScheduling] = useState(false);
@@ -42,9 +42,11 @@ export default function TodayPage() {
         .sort((a, b) => (a.startTime || "99:99").localeCompare(b.startTime || "99:99")),
     [tasks, todayStr]
   );
+  const dailyCapacityMinutes =
+    settings.dailyWorkingHours != null ? settings.dailyWorkingHours * 60 : null;
   const capacity = useMemo(
-    () => calculateCapacity(todayStr, today, capacityBlocks, todayTasks),
-    [todayStr, today, capacityBlocks, todayTasks]
+    () => calculateCapacity(todayStr, today, capacityBlocks, todayTasks, dailyCapacityMinutes),
+    [todayStr, today, capacityBlocks, todayTasks, dailyCapacityMinutes]
   );
 
   const projectOf = (id) => projects.find((p) => p.id === id);
@@ -74,6 +76,7 @@ export default function TodayPage() {
   };
 
   const isEvening = today.getHours() >= 17;
+  const isFreshStart = projects.length === 0 && tasks.length === 0;
 
   return (
     <div className="w-full px-8 lg:px-12 py-10">
@@ -86,113 +89,126 @@ export default function TodayPage() {
         </h1>
       </header>
 
-      {projects.length === 0 ? (
-        <EmptyState key="empty" />
-      ) : (
-        <>
-          <section className="grid grid-cols-3 gap-3 mb-8">
-            <StatCard
-              label={isEvening ? "Today's Score" : "High Priority"}
-              value={isEvening ? `${done.length}/${todayTasks.length || 0}` : `${pending.length}`}
-              sub={isEvening ? "completed" : "tasks"}
+      {isFreshStart && <WelcomeBanner />}
+
+      {/* ── Today's Schedule — the main event, shown boldly the moment the
+          dashboard opens, whatever's already set for today. ── */}
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="h4 text-text">
+          Today&apos;s Schedule
+        </h2>
+        <div className="flex items-center gap-2">
+          <QuickCapture />
+          <button
+            onClick={() => setShowNewTask(true)}
+            className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3.5 py-2 hover:brightness-110 transition-all"
+          >
+            <Plus size={14} /> Add Task
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2.5 mb-8">
+        {todayTasks.length === 0 && (
+          <p className="text-small text-text-faint py-10 text-center border border-dashed border-hairline rounded-lg">
+            Nothing scheduled today. Add a task to get moving — a project, day,
+            and time are all optional.
+          </p>
+        )}
+        {todayTasks.map((t) => {
+          const project = projectOf(t.projectId);
+          return (
+            <TaskRow
+              key={t.id}
+              task={t}
+              project={project}
+              onStatus={(status) => setTaskStatus(t.id, status)}
+              onEdit={() => setEditingTask(t)}
             />
-            <StatCard
-              label="Estimated Time"
-              value={formatHours(estimatedTotal)}
-              sub={`${todayTasks.length} task${todayTasks.length === 1 ? "" : "s"}`}
-            />
-            <StatCard
-              label="Free Today"
-              value={formatHours(capacity.freeMinutes)}
-              sub={capacity.freeMinutes <= 0 ? "fully booked" : "available"}
-              accent={capacity.freeMinutes <= 0 ? "stop" : capacity.freeMinutes < 120 ? "warn" : "go"}
-            />
-          </section>
+          );
+        })}
+      </div>
 
-          <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-5 py-4 mb-8">
-            <CapacityGauge capacity={capacity} />
-          </div>
+      <section className="grid grid-cols-3 gap-3 mb-8">
+        <StatCard
+          label={isEvening ? "Today's Score" : "High Priority"}
+          value={isEvening ? `${done.length}/${todayTasks.length || 0}` : `${pending.length}`}
+          sub={isEvening ? "completed" : "tasks"}
+        />
+        <StatCard
+          label="Estimated Time"
+          value={formatHours(estimatedTotal)}
+          sub={`${todayTasks.length} task${todayTasks.length === 1 ? "" : "s"}`}
+        />
+        <StatCard
+          label="Free Today"
+          value={capacity.configured ? formatHours(capacity.freeMinutes) : "—"}
+          sub={
+            !capacity.configured
+              ? "set working hours"
+              : capacity.freeMinutes <= 0
+                ? "fully booked"
+                : "available"
+          }
+          accent={
+            !capacity.configured
+              ? undefined
+              : capacity.freeMinutes <= 0
+                ? "stop"
+                : capacity.freeMinutes < 120
+                  ? "warn"
+                  : "go"
+          }
+        />
+      </section>
 
-          {pending.length > 0 && capacity.freeMinutes > 0 && (
-            <p className="text-small text-go mb-6 flex items-center gap-1.5">
-              <Sparkles size={13} /> You&apos;re on schedule with {formatHours(capacity.freeMinutes)} to spare.
-            </p>
-          )}
+      <div className="bg-panel border border-hairline rounded-lg shadow-[0_1px_2px_rgba(20,23,43,0.04)] px-5 py-4 mb-8">
+        <CapacityGauge capacity={capacity} />
+      </div>
 
-          {unscheduledTasks.length > 0 && (
-            <div className="border border-hairline rounded-lg px-4 py-3.5 mb-8 bg-panel">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Inbox size={15} className="text-warn shrink-0" />
-                  <p className="text-small text-text-dim truncate">
-                    {unscheduledTasks.length} task{unscheduledTasks.length === 1 ? "" : "s"} waiting for a day
-                  </p>
-                </div>
-                <button
-                  onClick={handleAutoSchedule}
-                  disabled={scheduling}
-                  className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
-                >
-                  <Wand2 size={13} /> Auto-schedule
-                </button>
-              </div>
-              <ul className="mt-2 flex flex-col gap-1">
-                {unscheduledTasks.slice(0, 4).map((t) => (
-                  <li key={t.id} className="text-small text-text-faint truncate">
-                    · {t.title}
-                    {projectOf(t.projectId) && <span> — {projectOf(t.projectId).name}</span>}
-                  </li>
-                ))}
-                {unscheduledTasks.length > 4 && (
-                  <li className="text-small text-text-faint">and {unscheduledTasks.length - 4} more…</li>
-                )}
-              </ul>
-            </div>
-          )}
-
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="h5 text-text">
-              Today&apos;s Schedule
-            </h2>
-            <div className="flex items-center gap-2">
-              <QuickCapture />
-              <button
-                onClick={() => setShowNewTask(true)}
-                className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all"
-              >
-                <Plus size={13} /> Add Task
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            {todayTasks.length === 0 && (
-              <p className="text-small text-text-faint py-6 text-center border border-dashed border-hairline rounded-lg">
-                Nothing scheduled today. Add a task to get moving.
-              </p>
-            )}
-            {todayTasks.map((t) => {
-              const project = projectOf(t.projectId);
-              return (
-                <TaskRow
-                  key={t.id}
-                  task={t}
-                  project={project}
-                  onStatus={(status) => setTaskStatus(t.id, status)}
-                  onEdit={() => setEditingTask(t)}
-                />
-              );
-            })}
-          </div>
-
-          <div className="mt-8 border border-hairline rounded-lg px-5 py-4 bg-panel">
-            <h2 className="h6 text-text mb-3">
-              How did today go?
-            </h2>
-            <DayLogEditor key={todayStr} dateStr={todayStr} />
-          </div>
-        </>
+      {pending.length > 0 && capacity.configured && capacity.freeMinutes > 0 && (
+        <p className="text-small text-go mb-6 flex items-center gap-1.5">
+          <Sparkles size={13} /> You&apos;re on schedule with {formatHours(capacity.freeMinutes)} to spare.
+        </p>
       )}
+
+      {unscheduledTasks.length > 0 && (
+        <div className="border border-hairline rounded-lg px-4 py-3.5 mb-8 bg-panel">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Inbox size={15} className="text-warn shrink-0" />
+              <p className="text-small text-text-dim truncate">
+                {unscheduledTasks.length} task{unscheduledTasks.length === 1 ? "" : "s"} waiting for a day
+              </p>
+            </div>
+            <button
+              onClick={handleAutoSchedule}
+              disabled={scheduling}
+              className="flex items-center gap-1.5 text-btn bg-brass text-white rounded-md px-3 py-1.5 hover:brightness-110 transition-all disabled:opacity-50 shrink-0"
+            >
+              <Wand2 size={13} /> Auto-schedule
+            </button>
+          </div>
+          <ul className="mt-2 flex flex-col gap-1">
+            {unscheduledTasks.slice(0, 4).map((t) => (
+              <li key={t.id} className="text-small text-text-faint truncate">
+                · {t.title}
+                {projectOf(t.projectId) && <span> — {projectOf(t.projectId).name}</span>}
+              </li>
+            ))}
+            {unscheduledTasks.length > 4 && (
+              <li className="text-small text-text-faint">and {unscheduledTasks.length - 4} more…</li>
+            )}
+          </ul>
+        </div>
+      )}
+
+      <div className="border border-hairline rounded-lg px-5 py-4 bg-panel">
+        <h2 className="h6 text-text mb-3">
+          How did today go?
+        </h2>
+        <DayLogEditor key={todayStr} dateStr={todayStr} />
+      </div>
 
       {showNewTask && (
         <NewTaskModal
@@ -212,6 +228,18 @@ export default function TodayPage() {
   );
 }
 
+function WelcomeBanner() {
+  return (
+    <div className="border border-dashed border-hairline rounded-lg px-6 py-8 text-center mb-8">
+      <p className="h6 text-text mb-2">Nothing set up yet</p>
+      <p className="text-small text-text-faint max-w-sm mx-auto leading-relaxed">
+        Add a task straight from here, no project required — or start a
+        project from the sidebar if you want to group work together.
+      </p>
+    </div>
+  );
+}
+
 function StatCard({ label, value, sub, accent }) {
   const color =
     accent === "stop" ? "text-stop" : accent === "warn" ? "text-warn" : accent === "go" ? "text-go" : "text-text";
@@ -224,14 +252,22 @@ function StatCard({ label, value, sub, accent }) {
   );
 }
 
+// Bigger, bolder than the old compact row — this is the first thing the
+// user sees on opening the dashboard, so today's tasks should read clearly
+// at a glance instead of blending into a thin list.
 function TaskRow({ task, project, onStatus, onEdit }) {
   const isDone = task.status === "done";
   const isSkipped = task.status === "skipped";
   return (
     <div
-      className={`flex items-center gap-3 border border-hairline rounded-md px-3.5 py-3 transition-colors ${
-        isDone ? "bg-go-dim/20 border-go/20" : isSkipped ? "opacity-50" : "bg-panel"
+      className={`flex items-center gap-4 border rounded-lg px-4 py-4 transition-colors ${
+        isDone
+          ? "bg-go-dim/20 border-go/20"
+          : isSkipped
+            ? "opacity-50 border-hairline bg-panel"
+            : "border-hairline bg-panel shadow-[0_1px_2px_rgba(20,23,43,0.04)]"
       }`}
+      style={!isDone && !isSkipped && project ? { borderLeft: `3px solid ${project.color}` } : undefined}
     >
       <button
         onClick={() => onStatus(isDone ? "pending" : "done")}
@@ -239,29 +275,33 @@ function TaskRow({ task, project, onStatus, onEdit }) {
         aria-label="Toggle done"
       >
         {isDone ? (
-          <CheckCircle2 size={18} className="text-go" />
+          <CheckCircle2 size={22} className="text-go" />
         ) : (
-          <Circle size={18} className="text-text-faint hover:text-brass transition-colors" />
+          <Circle size={22} className="text-text-faint hover:text-brass transition-colors" />
         )}
       </button>
       <div className="flex-1 min-w-0">
-        <p className={`text-table text-text ${isDone ? "line-through text-text-faint" : ""}`}>
+        <p className={`h6 text-text truncate ${isDone ? "line-through text-text-faint" : ""}`}>
           {task.title}
         </p>
-        <div className="flex items-center gap-2 mt-0.5">
-          {project && (
-            <span className="flex items-center gap-1 text-caption text-text-faint">
+        <div className="flex items-center gap-2.5 mt-1 flex-wrap">
+          {project ? (
+            <span className="flex items-center gap-1 text-small text-text-dim">
               <span
                 className="w-1.5 h-1.5 rounded-full inline-block"
                 style={{ background: project.color }}
               />
               {project.name}
             </span>
+          ) : (
+            <span className="text-small text-text-faint">No project</span>
           )}
-          {task.startTime && (
-            <span className="text-caption text-text-faint font-mono-num">
+          {task.startTime ? (
+            <span className="text-small text-brass font-mono-num">
               {task.startTime}–{task.endTime}
             </span>
+          ) : (
+            <span className="text-small text-text-faint">No time set</span>
           )}
         </div>
       </div>
@@ -273,7 +313,7 @@ function TaskRow({ task, project, onStatus, onEdit }) {
         aria-label="Edit task"
         title="Edit"
       >
-        <Pencil size={14} />
+        <Pencil size={16} />
       </button>
       {!isDone && !isSkipped && (
         <button
@@ -282,21 +322,9 @@ function TaskRow({ task, project, onStatus, onEdit }) {
           aria-label="Skip"
           title="Mark as skipped"
         >
-          <SkipForward size={15} />
+          <SkipForward size={17} />
         </button>
       )}
-    </div>
-  );
-}
-
-function EmptyState() {
-  return (
-    <div className="border border-dashed border-hairline rounded-lg px-6 py-14 text-center">
-      <p className="h6 text-text mb-2">No projects yet</p>
-      <p className="text-small text-text-faint max-w-sm mx-auto leading-relaxed">
-        Add your first project from the sidebar to start setting goals, scheduling
-        tasks, and tracking real capacity instead of wishful thinking.
-      </p>
     </div>
   );
 }

@@ -96,13 +96,7 @@ export default function CalendarPage() {
         </div>
       </header>
 
-      {projects.length === 0 ? (
-        <p className="text-small text-text-faint py-14 text-center border border-dashed border-hairline rounded-lg">
-          Add your first project from the sidebar before scheduling on the
-          calendar.
-        </p>
-      ) : (
-        <>
+      <>
           <MonthGrid
             anchor={anchor}
             selectedDay={selectedDay}
@@ -242,7 +236,6 @@ export default function CalendarPage() {
             />
           )}
         </>
-      )}
     </div>
   );
 }

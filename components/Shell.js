@@ -21,7 +21,7 @@ import CapacityGauge from "./CapacityGauge";
 export default function Shell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { ready, projects, tasks, comments, capacityBlocks } = useAppData();
+  const { ready, projects, tasks, comments, capacityBlocks, settings } = useAppData();
   const [showNewProject, setShowNewProject] = useState(false);
 
   const today = useMemo(() => new Date(), []);
@@ -30,9 +30,11 @@ export default function Shell({ children }) {
     () => tasks.filter((t) => t.day === todayStr),
     [tasks, todayStr]
   );
+  const dailyCapacityMinutes =
+    settings.dailyWorkingHours != null ? settings.dailyWorkingHours * 60 : null;
   const capacity = useMemo(
-    () => calculateCapacity(todayStr, today, capacityBlocks, todayTasks),
-    [todayStr, today, capacityBlocks, todayTasks]
+    () => calculateCapacity(todayStr, today, capacityBlocks, todayTasks, dailyCapacityMinutes),
+    [todayStr, today, capacityBlocks, todayTasks, dailyCapacityMinutes]
   );
 
   const commentCountFor = (projectId) =>
